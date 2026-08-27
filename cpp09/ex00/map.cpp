@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 14:30:02 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/25 16:22:26 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/27 16:12:26 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,50 @@
 #include <map>
 #include <iostream>
 #include <string>
+
+
+void DatesAndPrices::printFees(std::string filename)
+{
+  std::ifstream file(filename);
+
+  // Check if file is open
+  if (!file.is_open())
+  {
+    throw std::runtime_error("Could not open file");
+  }
+
+  // Skip header
+  std::string header;
+  std::getline(file, header);
+
+  // Read file line by line
+  std::string line;
+  while (std::getline(file, line))
+  {
+    try
+    {
+      std::istringstream iss(line);
+      std::string newDate;
+      std::string newNumStr;
+      double newNum; // curr
+      double price_for_date;
+
+      getline(iss, newDate, '|');
+      parseDate(newDate);
+      getline(iss, newNumStr);
+      parsePrice(newNumStr);
+      std::stringstream ss(newNumStr);
+      ss >> newNum;
+
+      price_for_date = priceForDate(newDate);
+	  print ();
+    }
+    catch (std::exception &e)
+    {
+      std::cerr << SBOLD(BRED(FWHI(" Error: "))) << " " << FRED(e.what()) << std::endl;
+    }
+  }
+}
 
 int		main(void)
 {
@@ -50,3 +94,5 @@ int		main(void)
 
 	return (0);
 }
+
+
