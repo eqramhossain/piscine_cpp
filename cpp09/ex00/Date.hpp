@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:15 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/26 15:34:47 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/28 20:00:59 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,20 @@
 class Date 
 {
 	private:
-		int				_year;
-		int				_month;
-		int				_day;
+		double			_year;
+		double			_month;
+		double			_day;
 		std::string		_date;
 
 	public:
+		Date();
 		Date(std::string date);
 		~Date(void);
 		Date(Date &rhs);
 		Date &operator=(Date &rhs);
+
+		std::string		ft_getToday(void);
+		void			ft_stringToDate(void);
 
 };
 

@@ -6,7 +6,7 @@
 #    By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/29 12:26:31 by ehossain          #+#    #+#              #
-#    Updated: 2026/08/19 15:37:06 by ehossain         ###   ########.fr        #
+#    Updated: 2026/08/27 21:40:32 by ehossain         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,8 @@ CXX= c++
 CXXFLAGS= -Wall -Wextra -Werror -g3 -std=c++98
 
 SRC= main.cpp\
-	 BitcoinExchange.cpp
+     BitcoinExchange.cpp \
+     Date.cpp
 
 OBJ= ${SRC:.cpp=.o}
 

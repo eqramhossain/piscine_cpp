@@ -6,16 +6,14 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:59 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/27 17:08:31 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/28 18:51:15 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BITCOINEXCHANGE_HPP
 #define BITCOINEXCHANGE_HPP
 
-#include "Date.hpp"
 #include <exception>
-#include <fstream>
 #include <map>
 #include <string>
 
@@ -37,7 +35,7 @@ class	BitcoinExchange
 
 		void	printExchangeRate(std::string input);
 
-		void	check_line_format(std::string line);
+		void	ft_check_line_format(std::string &line);
 		class	checkLineFormat : public std::exception
 		{
 			public :
@@ -47,10 +45,10 @@ class	BitcoinExchange
 			}
 		};
 
-		void	checkDate(std::string date);
-		void	checkValue(std::string value);
+		void	ft_CheckInputDate(std::string date);
+		void	ft_CheckInputValue(std::string value);
 
-		double	findRateForDate(std::string date);
+		double	ft_FindRateForDate(std::string date);
 };
 
 #endif 
