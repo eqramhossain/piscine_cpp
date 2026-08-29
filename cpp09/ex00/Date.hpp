@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:15 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/28 20:00:59 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 12:48:15 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@
 class Date 
 {
 	private:
-		double			_year;
-		double			_month;
-		double			_day;
+		int				_year;
+		int				_month;
+		int				_day;
 		std::string		_date;
 
 	public:
@@ -30,9 +30,33 @@ class Date
 		Date(Date &rhs);
 		Date &operator=(Date &rhs);
 
-		std::string		ft_getToday(void);
-		void			ft_stringToDate(void);
+		bool	operator<(Date &rhs);
 
+		std::string		ft_getToday(void);
+		std::string		ft_getDateStr(void);
+		void			ft_stringToDate(void);
+		
+		bool			ft_isDateValid(void);
+		bool			ft_isDateInRange(void);
+
+		class	DateException : public std::exception
+		{
+			private :
+				std::string		_msg;
+
+			public :
+				DateException(const	std::string &date) : _msg("bad input => " + date)
+				{
+				}
+				virtual ~DateException(void) throw()
+				{
+				}
+
+				virtual const char *what() const throw()
+				{
+					return (_msg.c_str());
+				}
+		};
 };
 
 #endif

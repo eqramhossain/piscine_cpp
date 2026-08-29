@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:59 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/28 18:51:15 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 13:12:29 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,23 @@ class	BitcoinExchange
 
 		void	printExchangeRate(std::string input);
 
-		void	ft_check_line_format(std::string &line);
-		class	checkLineFormat : public std::exception
+		void	ft_trim_whitespace(std::string &line);
+		class	BitcoinExchangeException : public std::exception
 		{
+			private :
+				std::string		_msg;
 			public :
-			virtual const char *what() const throw()
-			{
-				return ("line format is not valid expected ('YYYY-MM-DD | value')");
-			}
+				BitcoinExchangeException(std::string const &msg) :
+					_msg("Error: bad input => " + msg)
+				{
+				}
+				virtual ~BitcoinExchangeException(void) throw()
+				{
+				}
+				virtual const char *what() const throw()
+				{
+					return (_msg.c_str());
+				}
 		};
 
 		void	ft_CheckInputDate(std::string date);

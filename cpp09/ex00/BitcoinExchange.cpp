@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:37 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/28 20:14:04 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 13:21:16 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,17 +19,33 @@
 #include <sstream>
 #include "Date.hpp"
 
+void	BitcoinExchange::ft_CheckInputValue(std::string value)
+{
+	(void)value;
+	// std::string		value;
+	// std::getline(lineSSteam, value);
+	// i = 0;
+	// while(value[i])
+	// {
+	// 	if ((value[i] >= '0' && value[i] <= '9') || value[i] == '.' || value[i] == '-')
+	// 		i++;
+	// 	else 
+	// 		throw BitcoinExchangeException("value ");
+	// }
+
+}
+
 void	BitcoinExchange::ft_CheckInputDate(std::string str_inputDate)
 {
 	Date	date(str_inputDate);
 
+	// if (date.ft_getDateStr() < date.ft_getToday() && )
 	// if date is lower than today date
 	// if date is < than the first date in the map
 }
 
-void	BitcoinExchange::ft_check_line_format(std::string &line)
+void	BitcoinExchange::ft_trim_whitespace(std::string &line)
 {
-	int		separator = 0;
 	int		i = 0;
 	while(line[i])
 	{
@@ -37,38 +53,7 @@ void	BitcoinExchange::ft_check_line_format(std::string &line)
 		{
 			line.erase(i, 1);
 		}
-		if (line[i] == '-' || line[i] == '|')
-			separator++;
 		i++;
-	}
-	if (separator < 3 || separator > 4)
-		throw checkLineFormat();
-
-	std::string		year;
-	std::string		value;
-
-	std::istringstream	lineSSteam(line);
-
-	std::getline(lineSSteam, year, '|');
-	i = 0;
-	if (year.size() > 10)
-		throw checkLineFormat();
-	while(year[i])
-	{
-		if ((year[i] >= '0' && year[i] <= '9') || year[i] == '-')
-			i++;
-		else 
-			throw checkLineFormat();
-	}
-
-	std::getline(lineSSteam, value);
-	i = 0;
-	while(value[i])
-	{
-		if ((value[i] >= '0' && value[i] <= '9') || value[i] == '.' || value[i] == '-')
-			i++;
-		else 
-			throw checkLineFormat();
 	}
 }
 
@@ -90,8 +75,7 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 	{
 		if (std::strcmp(line.c_str(), "date | value") != 0)
 		{
-			std::cerr << "Error: header not found inputfile" << std::endl;
-			// an exception to be thrown here 	
+			BitcoinExchangeException("header not found in inputfile");
 		}
 		// std::cout << line << std::endl;
 	}
@@ -108,11 +92,11 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 			std::cout << "line before parsing: " << line << std::endl;
 			try 
 			{
-				ft_check_line_format(line);
+				ft_trim_whitespace(line);
 
 				std::istringstream	iss(line);
 				std::string			str_inputDate;
-				// std::string			str_inputNum;
+				std::string			str_inputNum;
 				// double				value;
 				// double				price;
 			
@@ -120,9 +104,10 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 				ft_CheckInputDate(str_inputDate);
 				// else throw exception
 
-				// ft_CheckInputValue(std::string value);
-				// // else throw exception
-				//
+				std::getline(iss, str_inputNum);
+				ft_CheckInputValue(str_inputNum);
+				// else throw exception
+
 				// price = ft_FindRateForDate(std::string date);
 				// // print price for date * curr value
 			}

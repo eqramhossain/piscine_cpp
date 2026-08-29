@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:35 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/28 20:06:27 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 13:16:35 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,64 @@
 #include <sstream>
 #include <string>
 
-void			Date::ft_stringToDate(void)
+std::string		Date::ft_getDateStr(void)
 {
+	return (this->_date);
+}
+
+bool	Date::ft_isDateValid(void)
+{
+	if (_year < 0 || _month < 1 || _month > 12 || _day < 1 || _day > 31)
+	{
+		return false;
+	}
+
+	int maxDay;
+
+	switch (_month) 
+	{
+		case 2:
+		{
+			maxDay = 28;
+			if (_year % 4 == 0 && (_year % 100 != 0 || _year % 400 == 0))
+			{
+				maxDay = 29;
+			}
+			break ;
+		}
+		case 4: case 6: case 9: case 11: 
+		{
+			maxDay = 30;
+			break ;
+		}
+		default:
+		{
+			maxDay = 31;
+		}
+	}
+
+	if (_day <= maxDay)
+		return (true);
+	return (false);
+}
+
+void	Date::ft_stringToDate(void)
+{
+	// std::string		year;
+	// std::istringstream	lineSSteam(line);
+	//
+	// std::getline(lineSSteam, year, '|');
+	// i = 0;
+	// // if (year.size() > 10)
+	// // 	throw BitcoinExchangeException();
+	// while(year[i])
+	// {
+	// 	if ((year[i] >= '0' && year[i] <= '9') || year[i] == '-')
+	// 		i++;
+	// 	else 
+	// 		throw BitcoinExchangeException("date ");
+	// }
+
 	// std::cout << _date << std::endl;
 
 	std::istringstream	iss(_date);
@@ -27,10 +83,14 @@ void			Date::ft_stringToDate(void)
 	char	hypen2;
 
 	iss >> _year >> hypen1 >> _month >> hypen2 >> _day;
-	
+
 	// std::cout << _year << std::endl;
 	// std::cout << _day << std::endl;
 	// std::cout << _month << std::endl;
+
+	if (ft_isDateValid() == false)
+		throw DateException(this->ft_getDateStr());
+
 }
 
 std::string		Date::ft_getToday(void)
