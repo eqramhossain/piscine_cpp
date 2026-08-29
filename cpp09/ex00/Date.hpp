@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:15 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 12:48:15 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 16:38:34 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ class Date
 		std::string		ft_getToday(void);
 		std::string		ft_getDateStr(void);
 		void			ft_stringToDate(void);
+		int				ft_dateToNum(void);
 		
 		bool			ft_isDateValid(void);
 		bool			ft_isDateInRange(void);

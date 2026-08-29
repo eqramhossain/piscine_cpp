@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:35 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 13:16:35 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 16:39:52 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include <iomanip>
 #include <iostream>
 #include <ctime>
+#include <cstdlib>
 #include <sstream>
 #include <string>
 
@@ -60,37 +61,27 @@ bool	Date::ft_isDateValid(void)
 
 void	Date::ft_stringToDate(void)
 {
-	// std::string		year;
-	// std::istringstream	lineSSteam(line);
-	//
-	// std::getline(lineSSteam, year, '|');
-	// i = 0;
-	// // if (year.size() > 10)
-	// // 	throw BitcoinExchangeException();
-	// while(year[i])
-	// {
-	// 	if ((year[i] >= '0' && year[i] <= '9') || year[i] == '-')
-	// 		i++;
-	// 	else 
-	// 		throw BitcoinExchangeException("date ");
-	// }
+	std::istringstream	lineSSteam(this->_date);
+	std::string		line;
 
-	// std::cout << _date << std::endl;
+	std::getline(lineSSteam, line, '|');
+	int i = 0;
+	if (line.size() != 10)
+		throw DateException(this->_date);
+	while(line[i])
+	{
+		if ((line[i] >= '0' && line[i] <= '9') || line[i] == '-')
+			i++;
+		else 
+			throw DateException(this->_date);
+	}
 
-	std::istringstream	iss(_date);
-
-	char	hypen1;
-	char	hypen2;
-
-	iss >> _year >> hypen1 >> _month >> hypen2 >> _day;
-
-	// std::cout << _year << std::endl;
-	// std::cout << _day << std::endl;
-	// std::cout << _month << std::endl;
+	_year = std::atoi(line.substr(0, 4).c_str());
+	_month = std::atoi(line.substr(5, 2).c_str());
+	_day = std::atoi(line.substr(8, 2).c_str());
 
 	if (ft_isDateValid() == false)
 		throw DateException(this->ft_getDateStr());
-
 }
 
 std::string		Date::ft_getToday(void)
@@ -107,6 +98,18 @@ std::string		Date::ft_getToday(void)
 
 	std::string			date = oss.str();
 	return (date);
+}
+
+int		Date::ft_dateToNum(void)
+{
+	return ((_year * 1000) + (_month * 100) + _day);
+}
+
+bool Date::operator<(Date &rhs)
+{
+	if (this->ft_dateToNum() < rhs.ft_dateToNum())
+		return (true);
+	return (false);
 }
 
 Date &Date::operator=(Date &rhs)

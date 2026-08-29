@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:59 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 13:12:29 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/29 16:26:00 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ class	BitcoinExchange
 				std::string		_msg;
 			public :
 				BitcoinExchangeException(std::string const &msg) :
-					_msg("Error: bad input => " + msg)
+					_msg("Error: " + msg)
 				{
 				}
 				virtual ~BitcoinExchangeException(void) throw()
@@ -55,7 +55,7 @@ class	BitcoinExchange
 		};
 
 		void	ft_CheckInputDate(std::string date);
-		void	ft_CheckInputValue(std::string value);
+		void	ft_CheckInputValue(std::string &value);
 
 		double	ft_FindRateForDate(std::string date);
 };
