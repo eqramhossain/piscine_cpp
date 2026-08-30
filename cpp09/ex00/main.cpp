@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:23:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/27 17:31:59 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/30 10:54:08 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ int		main(int ac, char **av)
 	BitcoinExchange btc;
 
 	btc.readStoreDatabase("data.csv");
-	// btc.printDataBase();
-
 	btc.printExchangeRate(av[1]);
+
 	return (0);
 }

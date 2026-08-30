@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:37 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 16:55:00 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/30 10:57:57 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,13 @@ void	BitcoinExchange::ft_CheckInputDate(std::string str_inputDate)
 {
 	Date	date(str_inputDate);
 
-	// Check date is between the beginning of the DB and today
-	// if (date.ft_isDateInRange(dateBegin, today))
-	// {
-	//
-	// }
+	std::map<std::string, double>::iterator it;
+	it = _database.begin();
+
+	if (date.ft_isDateInRange(it->first, date.ft_getToday()) == false)
+	{
+		throw BitcoinExchangeException("date is not in range");
+	}
 }
 
 double		BitcoinExchange::ft_FindRateForDate(std::string date)
@@ -95,7 +97,6 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 		{
 			BitcoinExchangeException("header not found in inputfile");
 		}
-		// std::cout << line << std::endl;
 	}
 	else 
 	{
@@ -107,7 +108,6 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 	{
 		if (!line.empty())
 		{
-			// std::cout << "line before parsing: " << line << std::endl;
 			try 
 			{
 				ft_trim_whitespace(line);
@@ -120,21 +120,16 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 			
 				std::getline(iss, str_inputDate, '|');
 				ft_CheckInputDate(str_inputDate);
-				// else throw exception
 
 				std::getline(iss, str_inputNum);
 				ft_CheckInputValue(str_inputNum);
-				std::istringstream ss(str_inputNum);
 
+				std::istringstream ss(str_inputNum);
 				ss >> value;
 
-
-				price = ft_FindRateForDate(str_inputDate);
-
-				
+				price = ft_FindRateForDate(str_inputDate);				
 				std::cout << str_inputDate << " => " << value << " = " << price * value << std::endl;
 
-				// // print price for date * curr value
 			}
 			catch (std::exception &ex)
 			{
@@ -142,6 +137,7 @@ void	BitcoinExchange::printExchangeRate(std::string input)
 			}
 		}
 	}
+	ifs.close();
 }
 
 void	BitcoinExchange::printDataBase(void)
@@ -172,10 +168,8 @@ void	BitcoinExchange::readStoreDatabase(std::string filename)
 	{
 		if (std::strcmp(line.c_str(), "date,exchange_rate") != 0)
 		{
-			std::cerr << "Error: header not found database" << std::endl;
-			// an exception to be thrown here 
+			BitcoinExchangeException("header not found in database");
 		}
-		// std::cout << line << std::endl;
 	}
 
 	while(std::getline(ifs, line))
@@ -185,16 +179,13 @@ void	BitcoinExchange::readStoreDatabase(std::string filename)
 
 		std::istringstream lineSSteam(line);
 
-		std::getline(lineSSteam, date_str, ',');
-		// std::cout << date_str << ','; 
-		
+		std::getline(lineSSteam, date_str, ',');		
 		std::getline(lineSSteam, rate_str, '\n');
-		// std::cout <<  rate_str << std::endl;
 
 		double rate;
 		std::istringstream rateSStream(rate_str);
 		rateSStream >> rate;
-		// an exception to be thrown if value got some problem
+
 		_database[date_str] = rate;
 
 		line.clear();

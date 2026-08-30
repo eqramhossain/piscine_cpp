@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:35 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 16:39:52 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/30 10:48:58 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,13 @@
 #include <cstdlib>
 #include <sstream>
 #include <string>
+
+bool	Date::ft_isDateInRange(std::string date_begin, std::string today)
+{
+	if (_date > date_begin && _date < today)
+		return (true);
+	return (false);
+}
 
 std::string		Date::ft_getDateStr(void)
 {

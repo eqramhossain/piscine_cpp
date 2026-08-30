@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/23 16:01:15 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/29 16:38:34 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/30 10:53:23 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ class Date
 		int				ft_dateToNum(void);
 		
 		bool			ft_isDateValid(void);
-		bool			ft_isDateInRange(void);
+		bool			ft_isDateInRange(std::string date_begin, std::string today);
 
 		class	DateException : public std::exception
 		{
@@ -46,7 +46,7 @@ class Date
 				std::string		_msg;
 
 			public :
-				DateException(const	std::string &date) : _msg("bad input => " + date)
+				DateException(const	std::string &date) : _msg("Error: bad input => " + date)
 				{
 				}
 				virtual ~DateException(void) throw()
