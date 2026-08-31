@@ -6,16 +6,16 @@
 #    By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/08/30 10:59:40 by ehossain          #+#    #+#              #
-#    Updated: 2026/08/30 11:32:57 by ehossain         ###   ########.fr        #
+#    Updated: 2026/08/31 12:50:02 by ehossain         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME= RNP
+NAME= RPN
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -g3
 
 SRC = main.cpp\
-	  RNP.cpp
+	  RPN.cpp
 
 OBJ = ${SRC:.cpp=.o}
 

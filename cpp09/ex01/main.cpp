@@ -6,11 +6,11 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 11:29:03 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/30 21:04:27 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/31 12:49:27 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "RNP.hpp"
+#include "RPN.hpp"
 #include <iostream>
 
 int		main(int ac, char *av[])
@@ -22,10 +22,9 @@ int		main(int ac, char *av[])
 		return (1);
 	}
 
-	RNP	rnp(av[1]);
+	RPN	rpn(av[1]);
 
-	rnp.ft_calculate();
-	// rnp.print_stack();
+	rpn.ft_calculate();
 
 	return (0);
 }

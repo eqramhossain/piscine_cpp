@@ -1,61 +1,58 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   RNP.hpp                                            :+:      :+:    :+:   */
+/*   RPN.hpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/30 11:33:35 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/30 21:05:59 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/08/31 12:48:19 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef RNP_HPP
-#define RNP_HPP
+#ifndef RPN_HPP
+#define RPN_HPP
 
 #include "MutantStack.hpp"
 #include <exception>
 #include <string>
 
-class	RNP
+class	RPN
 {
 	private:
-		MutantStack<int>		_nbr;
+		MutantStack<double>		_nbr;
 		std::string				_input;
-		char				_curr_op;
+		std::string				_buffer;
 
 	public:
-		RNP(void);
-		RNP(std::string const input);
-		~RNP(void);
+		RPN(void);
+		RPN(std::string const input);
+		~RPN(void);
 
-		RNP(RNP const &rhs);
-		RNP		&operator=(RNP const &rhs);
-
-		void	print_stack(void);
-
-		bool	ft_valid_number(std::string &op);
-		bool	ft_is_operator(std::string &op);
-
+		RPN(RPN const &rhs);
+		RPN		&operator=(RPN const &rhs);
 
 		void	ft_calculate(void);
-		void	ft_perform_operation(std::string &op);
+		void	ft_perform_operation();
+
+		bool	ft_valid_number();
+		bool	ft_is_operator();
 
 		double		add(double a, double b);
 		double		sub(double a, double b);
 		double		multi(double a, double b);
 		double		div(double a, double b);
 
-		class	RNPException : std::exception
+		class	RPNException : std::exception
 		{
 			private:
 				std::string		_msg;
 				
 			public:
-				RNPException(std::string const msg) : _msg("Error: " + msg)
+				RPNException(std::string const msg) : _msg("Error: " + msg)
 				{
 				}
-				virtual ~RNPException(void) throw()
+				virtual ~RPNException(void) throw()
 				{
 				}
 
