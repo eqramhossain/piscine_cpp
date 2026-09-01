@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:26 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/14 16:33:15 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:33:04 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,32 +14,28 @@
 #include "AForm.h"
 #include "Bureaucrat.h"
 #include <cstdlib>
+#include <exception>
 #include <iostream>
 
-RobotmyRequestForm::RobotmyRequestForm(void) : AForm("Default", 72, 45), _target("Default")
+RobotomyRequestForm::RobotomyRequestForm(void) : AForm("RobotomyRequestForm", 72, 45), _target("RobotomyRequestForm")
 {
-	std::cout << "Default Constructor Called RobotmyRequestForm" << std::endl;
 }
 
-RobotmyRequestForm::RobotmyRequestForm(std::string target) : AForm(target, 72, 45), _target(target)
+RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm(target, 72, 45), _target(target)
 {
-	std::cout << "Parameterazied Constructor Called RobotmyRequestForm" << std::endl;
 }
 
-RobotmyRequestForm::~RobotmyRequestForm()
+RobotomyRequestForm::~RobotomyRequestForm()
 {
-	std::cout << "Destructor Called RobotmyRequestForm" << std::endl;
 }
 
-RobotmyRequestForm::RobotmyRequestForm(RobotmyRequestForm &rhs) : AForm(rhs), _target(rhs._target)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &rhs) : AForm(rhs), _target(rhs._target)
 {
-	std::cout << "Copy Constructor Called RobotmyRequestForm" << std::endl;
 }
 
-RobotmyRequestForm &RobotmyRequestForm::operator=(RobotmyRequestForm &rhs)
+RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &rhs)
 {
 
-	std::cout << "Copy Assignment operator Called RobotmyRequestForm" << std::endl;
 	if (this != &rhs)
 	{
 		AForm::operator=(rhs);
@@ -48,22 +44,32 @@ RobotmyRequestForm &RobotmyRequestForm::operator=(RobotmyRequestForm &rhs)
 	return (*this);
 }
 
-void RobotmyRequestForm::execute(Bureaucrat const &executor) const
+void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {
-	if (this->canExecute(executor) == false)
+
+	try 
 	{
-		return ;
-	}
-	else 
-	{
+		this->canExecute(executor);
 		if ((std::rand() / 2) == 0)
 		{
-			std::cout << executor.getName() << " RobotmyRequestForm failded " << this->_target << std::endl;
+			std::cout << executor.getName() << " RobotomyRequestForm failded " << this->_target << std::endl;
 		}
 		else 
 		{
-			std::cout << "Making some driling noise " << this->_target << " has been robotomized successfully \
-				50% of the time" << std::endl;
+			std::cout << "Making some driling noise " << this->_target << " has been robotomized successfully 50\% of the time" << std::endl;
 		}
+	} 
+	catch (const std::exception &e) 
+	{
+		std::cout << e.what() << std::endl;
 	}
+}
+
+std::ostream &operator<<(std::ostream &out, RobotomyRequestForm &rhs)
+{
+	std::cout << "RobotomyRequestForm Name: " << rhs.get_name() << std::endl;
+	std::cout << "RobotomyRequestForm is signed: " << rhs.get_is_signed() << std::endl;
+	std::cout << "RobotomyRequestForm sign value: " << rhs.get_sign_value() << std::endl;
+	std::cout << "RobotomyRequestForm execute value: " << rhs.get_execute_value() << std::endl;
+	return (out);
 }

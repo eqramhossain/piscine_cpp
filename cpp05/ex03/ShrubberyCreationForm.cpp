@@ -6,34 +6,31 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/14 16:23:01 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:31:45 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.h"
 #include "AForm.h"
+#include <cstring>
 #include <iostream>
 #include <ostream>
 #include <string>
 
-ShrubberyCreationForm::ShrubberyCreationForm(void): AForm("Default", 145, 137), _target("Default")
+ShrubberyCreationForm::ShrubberyCreationForm(void): AForm("ShrubberyCreationForm", 145, 137), _target("ShrubberyCreationForm")
 {
-	std::cout << "Default Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string target): AForm(target, 145, 137), _target(target)
+ShrubberyCreationForm::ShrubberyCreationForm(const std::string target): AForm(target, 145, 137), _target(target)
 {
-	std::cout << "Parameteraized Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(ShrubberyCreationForm &rhs): AForm(rhs), _target(rhs._target)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &rhs): AForm(rhs), _target(rhs._target)
 {
-	std::cout << "Copy Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
-ShrubberyCreationForm &ShrubberyCreationForm::operator=(ShrubberyCreationForm &rhs)
+ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &rhs)
 {
-	std::cout << "Copy Operator Called ShrubberyCreationForm" << std::endl;
 	if (this != &rhs)
 	{
 		AForm::operator=(rhs);
@@ -44,7 +41,6 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=(ShrubberyCreationForm &r
 
 ShrubberyCreationForm::~ShrubberyCreationForm(void)
 {
-	std::cout << "Destructor Called ShrubberyCreationForm" << std::endl;
 }
 
 std::string ShrubberyCreationForm::get_target(void) const
@@ -54,14 +50,14 @@ std::string ShrubberyCreationForm::get_target(void) const
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
 {
-	if(this->canExecute(executor) == false)
+	// try catch canExecute throw an exception 
+	try 
 	{
-		return ;
-	}
-	else 
-	{
+		this->canExecute(executor);
 		std::ofstream MyFile;
-		MyFile.open("test");
+		std::string fileName = this->_target;
+		fileName.append("_shrubbery");
+		MyFile.open(fileName.c_str());
 
 		if (!MyFile.is_open())
 		{
@@ -80,10 +76,17 @@ void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
           "       ||\n";
 		MyFile.close();
 	}
+	catch (const std::exception &e) 
+	{
+		std::cout << e.what() << std::endl;
+	}
 }
 
 std::ostream &operator<<(std::ostream &out, ShrubberyCreationForm &rhs)
 {
-	std::cout << "Target = " << rhs.get_target()  << "_shrubbery" << std::endl;
-	return(out);
+	std::cout << "ShrubberyCreationForm Name: " << rhs.get_name() << std::endl;
+	std::cout << "ShrubberyCreationForm is signed: " << rhs.get_is_signed() << std::endl;
+	std::cout << "ShrubberyCreationForm sign value: " << rhs.get_sign_value() << std::endl;
+	std::cout << "ShrubberyCreationForm execute value: " << rhs.get_execute_value() << std::endl;
+	return (out);
 }

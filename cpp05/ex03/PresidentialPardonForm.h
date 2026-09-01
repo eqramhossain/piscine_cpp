@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:34:42 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/14 16:35:26 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:33:29 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,14 @@ class	PresidentialPardonForm : public AForm
 
 	public:
 		PresidentialPardonForm(void);
-		PresidentialPardonForm(std::string target);
-		PresidentialPardonForm(PresidentialPardonForm &rhs);
-		PresidentialPardonForm &operator=(PresidentialPardonForm &rhs);
+		PresidentialPardonForm(const std::string target);
+		PresidentialPardonForm(const PresidentialPardonForm &rhs);
+		PresidentialPardonForm &operator=(const PresidentialPardonForm &rhs);
 		~PresidentialPardonForm();
 
 		void virtual execute(Bureaucrat const &executor) const;
-
 };
+
+std::ostream &operator<<(std::ostream &out, PresidentialPardonForm &rhs);
 
 #endif
