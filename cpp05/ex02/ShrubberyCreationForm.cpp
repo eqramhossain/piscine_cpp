@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:04:58 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 14:27:10 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,22 +19,18 @@
 
 ShrubberyCreationForm::ShrubberyCreationForm(void): AForm("Default", 145, 137), _target("Default")
 {
-	// std::cout << "Default Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string target): AForm(target, 145, 137), _target(target)
 {
-	// std::cout << "Parameteraized Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
 ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &rhs): AForm(rhs), _target(rhs._target)
 {
-	// std::cout << "Copy Constuctor Called ShrubberyCreationForm" << std::endl;
 }
 
 ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationForm &rhs)
 {
-	// std::cout << "Copy Operator Called ShrubberyCreationForm" << std::endl;
 	if (this != &rhs)
 	{
 		AForm::operator=(rhs);
@@ -45,7 +41,6 @@ ShrubberyCreationForm &ShrubberyCreationForm::operator=(const ShrubberyCreationF
 
 ShrubberyCreationForm::~ShrubberyCreationForm(void)
 {
-	// std::cout << "Destructor Called ShrubberyCreationForm" << std::endl;
 }
 
 std::string ShrubberyCreationForm::get_target(void) const

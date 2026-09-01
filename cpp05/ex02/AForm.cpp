@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 19:52:33 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 14:22:27 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,22 @@
 
 AForm::AForm(void) : _name("Default"), _is_signed(false), _grade_sign(1), _grade_execute(1)
 {
-	// std::cout << "Default Constructor called AForm" << std::endl;
 }
 
 AForm::AForm(std::string name, int sign, int execute) : _name(name), _is_signed(false), _grade_sign(sign), _grade_execute(execute)
 {
-	// std::cout << "Parameteraized Constructor called AForm" << std::endl;
+	if (sign < 1 || execute < 1)
+		throw	GradeTooHighException();
+	if (sign > 150 || execute > 150)
+		throw	GradeTooLowException();
 }
 
 AForm::AForm(const AForm &rhs) : _name(rhs._name), _is_signed(rhs._is_signed), _grade_sign(rhs._grade_sign), _grade_execute(rhs._grade_execute)
 {
-	// std::cout << "Copy Constructor called AForm" << std::endl;
 }
 
 AForm	&AForm::operator=(const AForm &rhs) 
 {
-	// std::cout << "Copy Assignment operator called AForm" << std::endl;
 	if (this != &rhs)
 	{
 		this->_is_signed = rhs._is_signed;
@@ -42,7 +42,6 @@ AForm	&AForm::operator=(const AForm &rhs)
 
 AForm::~AForm()
 {
-	// std::cout << "Destructor called AForm" << std::endl;
 }
 
 std::string AForm::get_name(void) const
@@ -73,23 +72,23 @@ void AForm::beSigned(Bureaucrat const &bureaucrat)
 	}
 	else 
 	{
-		throw AForm::GradeTooLowException();
+		throw GradeTooLowException();
 	}
 }
 
 const char *AForm::GradeTooHighException::what() const throw()
 {
-	return ("Grade too high");
+	return ("Form Grade too high");
 }
 
 const char *AForm::GradeTooLowException::what() const throw()
 {
-	return ("Grade too Low");
+	return ("Form Grade too Low");
 }
 
 const char *AForm::GradeNotSignedException::what() const throw()
 {
-	return ("Grade is not Signed");
+	return ("Form Grade is not Signed");
 }
 
 bool AForm::canExecute(Bureaucrat const &executor) const
