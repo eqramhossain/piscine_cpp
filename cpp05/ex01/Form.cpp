@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 13:28:27 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 13:37:13 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ Form::Form(void) : _name("Default"), _is_signed(false), _grade_sign(1), _grade_e
 Form::Form(const std::string name, int sign, int execute) : _name(name), _is_signed(false), _grade_sign(sign), _grade_execute(execute)
 {
 	if (sign < 1 || execute < 1)
-		throw Form::GradeTooHighException();
+		throw	GradeTooHighException();
 	if (sign > 150 || execute > 150)
-		throw Form::GradeTooLowException();
+		throw	GradeTooLowException();
 }
 
 Form::Form(const Form &rhs) : _name(rhs._name), _is_signed(rhs._is_signed), _grade_sign(rhs._grade_sign), _grade_execute(rhs._grade_execute)
@@ -73,18 +73,18 @@ void Form::beSigned(Bureaucrat const &bureaucrat)
 	else 
 	{
 		_is_signed = false;
-		throw Form::GradeTooLowException();
+		throw GradeTooLowException();
 	}
 }
 
 const char *Form::GradeTooHighException::what() const throw()
 {
-	return ("Grade too high");
+	return ("Form Grade too high");
 }
 
 const char *Form::GradeTooLowException::what() const throw()
 {
-	return ("Grade too Low");
+	return ("Form Grade too Low");
 }
 
 std::ostream &operator<<(std::ostream &out, const Form &rhs)
