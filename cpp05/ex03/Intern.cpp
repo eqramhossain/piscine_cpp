@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 17:02:12 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:40:12 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:56:36 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,13 @@ Intern::Intern()
 {
 	this->_form_name[0] = "shrubbery creation";
 	this->_form_name[1] = "presidential pardon";
-	this->_form_name[2] = "robotmy request";
+	this->_form_name[2] = "robotomy request";
 }
 
 Intern::Intern(Intern &rhs)
 {
 	(void)rhs;
+	// *this = rhs;
 }
 
 Intern &Intern::operator=(Intern &rhs)

@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:57 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:16:55 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:48:53 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ class AForm
 	AForm(const std::string name, int sign, int execute);
 	AForm(const AForm &rhs);
 	AForm &operator=(const AForm &rhs);
-	~AForm(void);
+	virtual ~AForm(void);
 
 	std::string get_name(void) const;
 	bool get_is_signed(void) const;
