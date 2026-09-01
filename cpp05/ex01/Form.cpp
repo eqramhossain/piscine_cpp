@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 19:37:22 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 13:28:27 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,22 @@
 
 Form::Form(void) : _name("Default"), _is_signed(false), _grade_sign(1), _grade_execute(1)
 {
-	// std::cout << "Default Constructor called" << std::endl;
 }
 
 Form::Form(const std::string name, int sign, int execute) : _name(name), _is_signed(false), _grade_sign(sign), _grade_execute(execute)
 {
-	// std::cout << "Parameteraized Constructor called" << std::endl;
+	if (sign < 1 || execute < 1)
+		throw Form::GradeTooHighException();
+	if (sign > 150 || execute > 150)
+		throw Form::GradeTooLowException();
 }
 
 Form::Form(const Form &rhs) : _name(rhs._name), _is_signed(rhs._is_signed), _grade_sign(rhs._grade_sign), _grade_execute(rhs._grade_execute)
 {
-	// std::cout << "Copy Constructor called" << std::endl;
 }
 
 Form	&Form::operator=(const Form &rhs) 
 {
-	// std::cout << "Copy Assignment operator called" << std::endl;
 	if (this != &rhs)
 	{
 		this->_is_signed = rhs._is_signed;
@@ -42,7 +42,6 @@ Form	&Form::operator=(const Form &rhs)
 
 Form::~Form()
 {
-	// std::cout << "Default Destructor called" << std::endl;
 }
 
 std::string Form::get_name(void) const
@@ -73,6 +72,7 @@ void Form::beSigned(Bureaucrat const &bureaucrat)
 	}
 	else 
 	{
+		_is_signed = false;
 		throw Form::GradeTooLowException();
 	}
 }

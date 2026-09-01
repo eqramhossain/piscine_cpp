@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 19:35:10 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 12:58:47 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,10 @@
 
 Bureaucrat::Bureaucrat(void) : _name("Default"), _grade(1)
 {
-	// std::cout << "Default Constructor Called Bureaucrat" << std::endl;
 }
 
 Bureaucrat::Bureaucrat(const std::string name, int grade) : _name(name)
 {
-	// std::cout << "Prarameterised Constructor called" << std::endl;
 	if (grade < 1)
 		throw Bureaucrat::GradeTooHighException();
 	else if (grade > 150)
@@ -32,12 +30,10 @@ Bureaucrat::Bureaucrat(const std::string name, int grade) : _name(name)
 
 Bureaucrat::Bureaucrat(const Bureaucrat &rhs) : _name(rhs._name), _grade(rhs._grade)
 {
-	// std::cout << "Copy Constructor called" << std::endl;
 }
 
 Bureaucrat &Bureaucrat::operator=(const Bureaucrat &rhs)
 {
-	// std::cout << "Copy Assignment operator called" << std::endl;
 	if (this != &rhs)
 	{
 		this->_grade = rhs.getGrade();
@@ -47,12 +43,11 @@ Bureaucrat &Bureaucrat::operator=(const Bureaucrat &rhs)
 
 Bureaucrat::~Bureaucrat(void)
 {
-	// std::cout << "Default Destructor called" << std::endl;
 }
 
 void Bureaucrat::incrementGrade(void)
 {	
-	if (_grade > 1 && _grade < 150)	
+	if (_grade >= 1 && _grade <= 150)	
 		this->_grade--;
 	else
 		throw Bureaucrat::GradeTooHighException();
@@ -60,7 +55,7 @@ void Bureaucrat::incrementGrade(void)
 
 void Bureaucrat::decrementGrade(void)
 {
-	if (_grade > 1 && _grade < 150)	
+	if (_grade >= 1 && _grade <= 150)	
 		this->_grade++;
 	else
 		throw Bureaucrat::GradeTooLowException();
