@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:34:42 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:08:12 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:33:29 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ class	PresidentialPardonForm : public AForm
 		~PresidentialPardonForm();
 
 		void virtual execute(Bureaucrat const &executor) const;
-
 };
+
+std::ostream &operator<<(std::ostream &out, PresidentialPardonForm &rhs);
 
 #endif

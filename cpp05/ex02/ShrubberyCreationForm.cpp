@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:18:23 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:31:45 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,9 @@ void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
 
 std::ostream &operator<<(std::ostream &out, ShrubberyCreationForm &rhs)
 {
-	std::cout << "Target = " << rhs.get_target()  << "_shrubbery" << std::endl;
-	return(out);
+	std::cout << "ShrubberyCreationForm Name: " << rhs.get_name() << std::endl;
+	std::cout << "ShrubberyCreationForm is signed: " << rhs.get_is_signed() << std::endl;
+	std::cout << "ShrubberyCreationForm sign value: " << rhs.get_sign_value() << std::endl;
+	std::cout << "ShrubberyCreationForm execute value: " << rhs.get_execute_value() << std::endl;
+	return (out);
 }

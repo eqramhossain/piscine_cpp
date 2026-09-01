@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:34:10 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:33:57 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:32:16 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,7 @@ class	RobotomyRequestForm : public AForm
 
 		void virtual execute(Bureaucrat const &executor) const;
 };
+
+std::ostream &operator<<(std::ostream &out, RobotomyRequestForm &rhs);
 
 #endif

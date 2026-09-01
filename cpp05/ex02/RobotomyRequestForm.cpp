@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:26 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:21:40 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:33:04 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,13 @@ void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 	{
 		std::cout << e.what() << std::endl;
 	}
+}
 
-
+std::ostream &operator<<(std::ostream &out, RobotomyRequestForm &rhs)
+{
+	std::cout << "RobotomyRequestForm Name: " << rhs.get_name() << std::endl;
+	std::cout << "RobotomyRequestForm is signed: " << rhs.get_is_signed() << std::endl;
+	std::cout << "RobotomyRequestForm sign value: " << rhs.get_sign_value() << std::endl;
+	std::cout << "RobotomyRequestForm execute value: " << rhs.get_execute_value() << std::endl;
+	return (out);
 }

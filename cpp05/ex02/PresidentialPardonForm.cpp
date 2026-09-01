@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:34 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:22:55 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:34:14 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 
 void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 {
-
 	try 
 	{
 		this->canExecute(executor);
@@ -53,5 +52,13 @@ void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 	{
 		std::cout << e.what() << std::endl;
 	}
+}
 
+std::ostream &operator<<(std::ostream &out, PresidentialPardonForm &rhs)
+{
+	std::cout << "PresidentialPardonForm Name: " << rhs.get_name() << std::endl;
+	std::cout << "PresidentialPardonForm is signed: " << rhs.get_is_signed() << std::endl;
+	std::cout << "PresidentialPardonForm sign value: " << rhs.get_sign_value() << std::endl;
+	std::cout << "PresidentialPardonForm execute value: " << rhs.get_execute_value() << std::endl;
+	return (out);
 }
