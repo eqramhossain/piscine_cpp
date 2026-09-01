@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:34:10 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:06:12 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 14:33:57 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,17 @@
 #include "AForm.h"
 #include <string>
 
-class	RobotmyRequestForm : public AForm
+class	RobotomyRequestForm : public AForm
 {
 	private:
 		std::string _target;
 
 	public:
-		RobotmyRequestForm(void);
-		RobotmyRequestForm(const std::string target);
-		RobotmyRequestForm(const RobotmyRequestForm &rhs);
-		RobotmyRequestForm &operator=(const RobotmyRequestForm &rhs);
-		~RobotmyRequestForm();
+		RobotomyRequestForm(void);
+		RobotomyRequestForm(const std::string target);
+		RobotomyRequestForm(const RobotomyRequestForm &rhs);
+		RobotomyRequestForm &operator=(const RobotomyRequestForm &rhs);
+		~RobotomyRequestForm();
 
 		void virtual execute(Bureaucrat const &executor) const;
 };

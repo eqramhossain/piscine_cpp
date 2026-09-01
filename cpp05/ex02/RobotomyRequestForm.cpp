@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:26 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:27:29 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 14:34:23 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,23 @@
 #include <cstdlib>
 #include <iostream>
 
-RobotmyRequestForm::RobotmyRequestForm(void) : AForm("Default", 72, 45), _target("Default")
+RobotomyRequestForm::RobotomyRequestForm(void) : AForm("Default", 72, 45), _target("Default")
 {
 }
 
-RobotmyRequestForm::RobotmyRequestForm(std::string target) : AForm(target, 72, 45), _target(target)
+RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm(target, 72, 45), _target(target)
 {
 }
 
-RobotmyRequestForm::~RobotmyRequestForm()
+RobotomyRequestForm::~RobotomyRequestForm()
 {
 }
 
-RobotmyRequestForm::RobotmyRequestForm(const RobotmyRequestForm &rhs) : AForm(rhs), _target(rhs._target)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &rhs) : AForm(rhs), _target(rhs._target)
 {
 }
 
-RobotmyRequestForm &RobotmyRequestForm::operator=(const RobotmyRequestForm &rhs)
+RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &rhs)
 {
 
 	if (this != &rhs)
@@ -43,7 +43,7 @@ RobotmyRequestForm &RobotmyRequestForm::operator=(const RobotmyRequestForm &rhs)
 	return (*this);
 }
 
-void RobotmyRequestForm::execute(Bureaucrat const &executor) const
+void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {
 	if (this->canExecute(executor) == false)
 	{
@@ -53,7 +53,7 @@ void RobotmyRequestForm::execute(Bureaucrat const &executor) const
 	{
 		if ((std::rand() / 2) == 0)
 		{
-			std::cout << executor.getName() << " RobotmyRequestForm failded " << this->_target << std::endl;
+			std::cout << executor.getName() << " RobotomyRequestForm failded " << this->_target << std::endl;
 		}
 		else 
 		{
