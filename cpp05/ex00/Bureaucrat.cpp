@@ -6,14 +6,14 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 11:07:07 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 11:11:21 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.h"
 #include <iostream>
 
-Bureaucrat::Bureaucrat(void) : _name("Default"), _grade(1)
+Bureaucrat::Bureaucrat(void) : _name("Default"), _grade(0)
 {
 }
 

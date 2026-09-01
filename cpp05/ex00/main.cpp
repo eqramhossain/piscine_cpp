@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 16:47:22 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/11 17:55:54 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 11:12:36 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,59 +15,54 @@
 
 int main(void)
 {
+	std::cout << "=========Instantiate with invalid grade========" << std::endl;
 	try 
 	{
-		Bureaucrat one("ekram", 149);
-		one.decrementGrade();
-		std::cout << one;
-		one.decrementGrade();
+		Bureaucrat jhon("jhon", 150);
+		std::cout << jhon;
 	}
 	catch (std::exception &ex)
 	{
-		std::cout << "Exception: " << ex.what() << std::endl;
+		std::cout << "Exception msg : " << ex.what() << std::endl;
+	}
+	try 
+	{
+		Bureaucrat jhon("jhon", 250);
+		std::cout << jhon;
+	}
+	catch (std::exception &ex)
+	{
+		std::cout << "Exception msg : " << ex.what() << std::endl;
+	}
+	std::cout << "=========Increment grade========" << std::endl;
+	try 
+	{
+		Bureaucrat jhon("jhon", 5);
+		for (int i = 0; i < 4; i++)
+			jhon.incrementGrade();
+		std::cout << jhon;
+		for (int i = 0; i < 9; i++)
+			jhon.decrementGrade();
+		std::cout << jhon;
+	}
+	catch (std::exception &ex)
+	{
+		std::cout << "Exception msg : " << ex.what() << std::endl;
+	}
+	{
+	Bureaucrat jhon("jhon", 5);
+	try 
+	{
+		for (int i = 0; i < 100; i++)
+			jhon.incrementGrade();
+	}
+	catch (std::exception &ex)
+	{
+		std::cout << "Exception msg : " << ex.what() << std::endl;
+
+		std::cout << jhon.getName() << std::endl;
+		std::cout << jhon.getGrade() << std::endl;
+	}
 	}
 	return (0);
 }
-
-// class custom_exception : public std::exception
-// {
-// 	virtual const char *what() const noexcept
-// 	{
-// 		return "Custom Exception";
-// 	}
-//
-// };
-//
-// int	main(void)
-// {
-// 	std::string word = "hello world";
-//
-// 	try
-// 	{
-// 		// std::cout << word.at(12) << std::endl;
-// 		// int *array = new int[99999999999999];
-// 		throw custom_exception();
-// 	}
-// 	catch (std::out_of_range &e)
-// 	{
-// 		std::cout << "hello\n" << e.what() << std::endl;
-// 	}
-// 	catch (std::bad_alloc &e)
-// 	{
-// 		std::cout << "bad_alloc\n" << e.what() << std::endl;
-// 	}
-// 	catch (std::exception &e)
-// 	{
-// 		std::cout << "exception\n" << e.what() << std::endl; 
-// 	}
-// 	catch (int code)
-// 	{
-// 		std::cout << "Error Code: " << code << std::endl;
-// 	}
-// 	catch (...)
-// 	{
-// 		std::cout << "default catch case" << std::endl;
-// 	}
-//
-// 	return (0);
-// }
