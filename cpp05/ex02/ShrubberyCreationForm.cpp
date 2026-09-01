@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:27:10 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:18:23 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include <ostream>
 #include <string>
 
-ShrubberyCreationForm::ShrubberyCreationForm(void): AForm("Default", 145, 137), _target("Default")
+ShrubberyCreationForm::ShrubberyCreationForm(void): AForm("ShrubberyCreationForm", 145, 137), _target("ShrubberyCreationForm")
 {
 }
 
@@ -50,12 +50,10 @@ std::string ShrubberyCreationForm::get_target(void) const
 
 void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
 {
-	if(this->canExecute(executor) == false)
+	// try catch canExecute throw an exception 
+	try 
 	{
-		return ;
-	}
-	else 
-	{
+		this->canExecute(executor);
 		std::ofstream MyFile;
 		std::string fileName = this->_target;
 		fileName.append("_shrubbery");
@@ -77,6 +75,10 @@ void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
           "       ||\n"
           "       ||\n";
 		MyFile.close();
+	}
+	catch (const std::exception &e) 
+	{
+		std::cout << e.what() << std::endl;
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:34 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:28:22 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:22:55 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <string>
 #include <iostream>
 
-PresidentialPardonForm::PresidentialPardonForm(void) : AForm("Default", 25, 5), _target("PresidentialPardonForm")
+PresidentialPardonForm::PresidentialPardonForm(void) : AForm("PresidentialPardonForm", 25, 5), _target("PresidentialPardonForm")
 {
 }
 
@@ -43,12 +43,15 @@ PresidentialPardonForm &PresidentialPardonForm::operator=(const PresidentialPard
 
 void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 {
-	if (this->canExecute(executor) == false)
+
+	try 
 	{
-		return ;
-	}
-	else 
-	{
+		this->canExecute(executor);
 		std::cout << "Informs that " << this->_target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
 	}
+	catch (const std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
+
 }

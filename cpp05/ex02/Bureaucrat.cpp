@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:26:50 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:19:01 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ Bureaucrat::~Bureaucrat(void)
 
 void Bureaucrat::incrementGrade(void)
 {	
-	if (_grade > 1 && _grade < 150)	
+	if (_grade >= 1 && _grade <= 150)	
 		this->_grade--;
 	else
 		throw Bureaucrat::GradeTooHighException();
@@ -56,7 +56,7 @@ void Bureaucrat::incrementGrade(void)
 
 void Bureaucrat::decrementGrade(void)
 {
-	if (_grade > 1 && _grade < 150)	
+	if (_grade >= 1 && _grade <= 150)	
 		this->_grade++;
 	else
 		throw Bureaucrat::GradeTooLowException();
@@ -107,8 +107,15 @@ void Bureaucrat::executeForm(AForm const & form) const
 		std::cout << this->_name << " can't be executed " << form.get_name() << " because " << e.what() << std::endl;
 		return ;
 	}
-	form.execute(*this);
-	std::cout << this->_name << " executed " << form.get_name() << std::endl;
+	try 
+	{
+		form.execute(*this);
+		std::cout << this->_name << " executed " << form.get_name() << std::endl;
+	}
+	catch (const std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
 }
 
 std::ostream &operator<<(std::ostream &out, Bureaucrat &rhs)

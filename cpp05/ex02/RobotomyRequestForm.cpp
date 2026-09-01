@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:26 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:34:23 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:21:40 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 #include "AForm.h"
 #include "Bureaucrat.h"
 #include <cstdlib>
+#include <exception>
 #include <iostream>
 
-RobotomyRequestForm::RobotomyRequestForm(void) : AForm("Default", 72, 45), _target("Default")
+RobotomyRequestForm::RobotomyRequestForm(void) : AForm("RobotomyRequestForm", 72, 45), _target("RobotomyRequestForm")
 {
 }
 
@@ -45,12 +46,10 @@ RobotomyRequestForm &RobotomyRequestForm::operator=(const RobotomyRequestForm &r
 
 void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {
-	if (this->canExecute(executor) == false)
+
+	try 
 	{
-		return ;
-	}
-	else 
-	{
+		this->canExecute(executor);
 		if ((std::rand() / 2) == 0)
 		{
 			std::cout << executor.getName() << " RobotomyRequestForm failded " << this->_target << std::endl;
@@ -59,5 +58,11 @@ void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 		{
 			std::cout << "Making some driling noise " << this->_target << " has been robotomized successfully 50\% of the time" << std::endl;
 		}
+	} 
+	catch (const std::exception &e) 
+	{
+		std::cout << e.what() << std::endl;
 	}
+
+
 }

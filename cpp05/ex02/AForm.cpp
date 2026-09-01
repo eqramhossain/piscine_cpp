@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 14:22:27 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:16:46 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,21 +91,15 @@ const char *AForm::GradeNotSignedException::what() const throw()
 	return ("Form Grade is not Signed");
 }
 
-bool AForm::canExecute(Bureaucrat const &executor) const
+void  AForm::canExecute(Bureaucrat const &executor) const
 {
 	if (this->_is_signed == false)
 	{
 		throw AForm::GradeNotSignedException();
-		return (false);
 	}
 	if (executor.getGrade() > this->_grade_execute)
 	{
 		throw AForm::GradeTooLowException();
-		return (false);
-	}
-	else 
-	{
-		return (true);
 	}
 }
 

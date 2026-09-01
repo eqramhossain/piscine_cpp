@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:57 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 19:52:05 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/01 16:16:55 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ class AForm
 
 	void beSigned(Bureaucrat const &bureaucrat);
 
-	bool canExecute(Bureaucrat const &executor) const;
+	void canExecute(Bureaucrat const &executor) const;
 	void virtual execute(Bureaucrat const &executor) const = 0;
 
 	class GradeTooHighException : public std::exception
