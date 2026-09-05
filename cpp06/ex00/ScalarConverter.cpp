@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 17:49:02 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:14:33 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/05 11:35:08 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,23 +25,19 @@ bool _double = false;
 
 ScalarConverter::ScalarConverter(void)
 {
-	// std::cout << "Default Constructor Called ScalarConverter" << std::endl;
 }
 
 ScalarConverter::~ScalarConverter(void)
 {
-	// std::cout << "Destructor Called ScalarConverter" << std::endl;
 }
 
 ScalarConverter::ScalarConverter(const ScalarConverter &rhs)
 {
-	// std::cout << "Copy Constructor Called ScalarConverter" << std::endl;
 	*this = rhs;
 }
 
 ScalarConverter &ScalarConverter::operator=(const ScalarConverter &rhs)
 {
-	// std::cout << "Copy assignment operator called ScalarConverter" << std::endl;
 	if (this != &rhs)
 	{
 		//nothing to copy here
@@ -208,10 +204,10 @@ void	ScalarConverter::convert(std::string input)
 	if (_float == false)
 		std::cout << "float:\t\timpossible" << std::endl;
 	else
-		std::cout << "float:\t\t" << std::setprecision(1) << std::fixed << f <<  "f" << std::endl;
+		std::cout << "float:\t\t" << std::fixed << std::setprecision(1) << f <<  "f" << std::endl;
 
 	if (_double == false)
 		std::cout << "double:\t\timpossible" << std::endl;
 	else
-		std::cout << "double:\t\t" << std::setprecision(1) << std::fixed << d << std::endl;
+		std::cout << "double:\t\t" << std::fixed << std::setprecision(1) << d << std::endl;
 }
