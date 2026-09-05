@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 12:49:31 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/30 11:46:55 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/05 13:18:01 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <string>
 
 template <typename T>
-void ft_foo(T &params)
+void ft_print(T &params)
 {
 	std::cout << params << std::endl;
 }
@@ -49,25 +49,25 @@ int main(void)
 	std::cout << "===== INT TEST =====" << std::endl;
 	int array[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 	int size = 11;
-	::iter(array, size, ft_foo<int>);
+	::iter(array, size, ft_print<int>);
 	std::cout << std::endl;
 
 	std::cout << "===== CHAR TEST =====" << std::endl;
 	char array2[11] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'h'};
 	int size2 = 11;
-	::iter(array2, size2, ft_foo<char>);
+	::iter(array2, size2, ft_print<char>);
 	std::cout << std::endl;
 
 	std::cout << "===== DOUBLE TEST =====" << std::endl;
 	double array3[5] = {1.1, 2.2, 3.3, 4.4, 5.5};
 	int size3 = 5;
-	::iter(array3, size3, ft_foo<double>);
+	::iter(array3, size3, ft_print<double>);
 	std::cout << std::endl;
 
 	std::cout << "===== STRING TEST =====" << std::endl;
 	std::string array4[3] = {"hello", "world", "42"};
 	int size4 = 3;
-	::iter(array4, size4, ft_foo<std::string>);
+	::iter(array4, size4, ft_print<std::string>);
 	std::cout << std::endl;
 
 	std::cout << "===== CONST FUNCTION TEST =====" << std::endl;
