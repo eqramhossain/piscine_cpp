@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 20:23:00 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/28 16:19:13 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/05 13:12:53 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@
 
 Base	*generate(void)
 {
-	int random = std::rand() % 3;
+	// int random = std::rand() % 3;
+	int random = std::rand() % 4;
 	Base *ptr;
 
 	if (random == 0)
@@ -28,15 +29,20 @@ Base	*generate(void)
 		ptr = new A;
 		std::cout << "Generated: A" << std::endl;
 	}
-	if (random == 1)
+	else if (random == 1)
 	{
 		ptr = new B;
 		std::cout << "Generated: B" << std::endl;
 	}
-	if (random == 2)
+	else if (random == 2)
 	{	
 		ptr = new C;
 		std::cout << "Generated: C" << std::endl;
+	}
+	else if (random == 3)
+	{
+		ptr = new Base;
+		std::cout << "Generated Base" << std::endl;
 	}
 
 	return (ptr);
@@ -48,14 +54,16 @@ void	identify(Base *p)
 	{
 		std::cout << "A" << std::endl;
 	}
-	if (dynamic_cast<B*>(p))
+	else if (dynamic_cast<B*>(p))
 	{
 		std::cout << "B" << std::endl;
 	}
-	if (dynamic_cast<C*>(p))
+	else if (dynamic_cast<C*>(p))
 	{
 		std::cout << "C" << std::endl;
 	}
+	else 
+		std::cout << "Error: cannot identify Base" << std::endl;
 }
 
 void	identify(Base &p)
