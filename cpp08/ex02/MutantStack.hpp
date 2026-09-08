@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 17:34:21 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/12 19:27:01 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 12:06:56 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,10 @@ class MutantStack : public std::stack<T>
 		}
 
 		typedef typename std::stack<T>::container_type::iterator iterator;
-		// typedef typename std::stack<T>::container_type::const_iterator const_iterator;
 		typedef typename std::stack<T>::container_type::reverse_iterator reverse_iterator;
-		// typedef typename std::stack<T>::container_type::const_reverse_iterator const_reverse_iterator;
+
+		typedef typename std::stack<T>::container_type::const_iterator const_iterator;
+		typedef typename std::stack<T>::container_type::const_reverse_iterator const_reverse_iterator;
 
 		iterator begin()
 		{
@@ -53,16 +54,6 @@ class MutantStack : public std::stack<T>
 			return (this->c.end());
 		}
 
-		// const_iterator cbegin()
-		// {
-		// 	return  (this->c.cbegin());
-		// }
-		//
-		// const_iterator cend()
-		// {
-		// 	return (this->c.cend());
-		// }
-
 		reverse_iterator rbegin()
 		{
 			return (this->c.rbegin());
@@ -73,15 +64,25 @@ class MutantStack : public std::stack<T>
 			return (this->c.rend());
 		}
 
-		// const_reverse_iterator crbegin()
-		// {
-		// 	return (this->c.crbegin());
-		// }
-		//
-		// const_reverse_iterator crend()
-		// {
-		// 	return (this->c.crend());
-		// }
+		const_iterator cbegin()
+		{
+			return  (this->c.begin());
+		}
+
+		const_iterator cend()
+		{
+			return (this->c.end());
+		}
+
+		const_reverse_iterator crbegin()
+		{
+			return (this->c.rbegin());
+		}
+
+		const_reverse_iterator crend()
+		{
+			return (this->c.rend());
+		}
 };
 
 #endif
