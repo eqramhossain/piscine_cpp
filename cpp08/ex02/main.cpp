@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 17:32:54 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/08 12:10:27 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 12:17:33 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,88 +75,84 @@
 // }
 
 
+#include <iostream>
+#include <stack>
+#include "MutantStack.hpp"
+
 int main()
 {
-	std::cout << "========== MUTANTSTACK TEST ==========" << std::endl;
-
 	MutantStack<int> mstack;
 
-	std::cout << "\n========== PUSH ==========" << std::endl;
+	std::cout << "========== STACK OPERATIONS ==========" << std::endl;
 
 	mstack.push(5);
 	mstack.push(17);
-	mstack.push(3);
-	mstack.push(9);
-	mstack.push(11);
 
-	std::cout << "Stack size: " << mstack.size() << std::endl;
 	std::cout << "Top: " << mstack.top() << std::endl;
 
+	mstack.pop();
 
-	std::cout << "\n========== FORWARD ITERATOR ==========" << std::endl;
+	std::cout << "Size after pop: " << mstack.size() << std::endl;
 
-	std::cout << "begin -> end: ";
+	mstack.push(3);
+	mstack.push(5);
+	mstack.push(737);
+	mstack.push(0);
 
-	for (MutantStack<int>::iterator it = mstack.begin();
-		 it != mstack.end();
-		 ++it)
-	{
-		std::cout << *it << " ";
-	}
-
-	std::cout << std::endl;
+	std::cout << "Top: " << mstack.top() << std::endl;
+	std::cout << "Size: " << mstack.size() << std::endl;
 
 
-	std::cout << "\n========== REVERSE ITERATOR ==========" << std::endl;
-
-	std::cout << "rbegin -> rend: ";
-
-	for (MutantStack<int>::reverse_iterator it = mstack.rbegin();
-		 it != mstack.rend();
-		 ++it)
-	{
-		std::cout << *it << " ";
-	}
-
-	std::cout << std::endl;
-
-
-	std::cout << "\n========== CONST ITERATOR ==========" << std::endl;
-
-	std::cout << "cbegin -> cend: ";
-
-	for (MutantStack<int>::const_iterator it = mstack.cbegin();
-		 it != mstack.cend();
-		 ++it)
-	{
-		std::cout << *it << " ";
-	}
-
-	std::cout << std::endl;
-
-
-	std::cout << "\n========== CONST REVERSE ITERATOR ==========" << std::endl;
-
-	std::cout << "crbegin -> crend: ";
-
-	for (MutantStack<int>::const_reverse_iterator it = mstack.crbegin();
-		 it != mstack.crend();
-		 ++it)
-	{
-		std::cout << *it << " ";
-	}
-
-	std::cout << std::endl;
-
-
-	std::cout << "\n========== MODIFY THROUGH ITERATOR ==========" << std::endl;
+	std::cout << "\n========== ITERATION ==========" << std::endl;
 
 	MutantStack<int>::iterator it = mstack.begin();
+	MutantStack<int>::iterator ite = mstack.end();
 
-	*it = 100;
+	std::cout << "Elements: ";
 
-	std::cout << "After *begin() = 100: ";
+	while (it != ite)
+	{
+		std::cout << *it << " ";
+		++it;
+	}
 
+	std::cout << std::endl;
+
+
+	std::cout << "\n========== ITERATOR ++ / -- ==========" << std::endl;
+
+	it = mstack.begin();
+
+	std::cout << "First element: " << *it << std::endl;
+
+	++it;
+	std::cout << "After ++it: " << *it << std::endl;
+
+	--it;
+	std::cout << "After --it: " << *it << std::endl;
+
+
+	std::cout << "\n========== REVERSE ITERATION ==========" << std::endl;
+
+	MutantStack<int>::reverse_iterator rit = mstack.rbegin();
+	MutantStack<int>::reverse_iterator rite = mstack.rend();
+
+	std::cout << "Elements reversed: ";
+
+	while (rit != rite)
+	{
+		std::cout << *rit << " ";
+		++rit;
+	}
+
+	std::cout << std::endl;
+
+
+	std::cout << "\n========== COPY CONSTRUCTOR ==========" << std::endl;
+
+	MutantStack<int> copy(mstack);
+
+	std::cout << "Original: ";
 	for (MutantStack<int>::iterator i = mstack.begin();
 		 i != mstack.end();
 		 ++i)
@@ -166,30 +162,7 @@ int main()
 
 	std::cout << std::endl;
 
-
-	std::cout << "\n========== CONST ITERATOR CHECK ==========" << std::endl;
-
-	MutantStack<int>::const_iterator cit = mstack.cbegin();
-
-	std::cout << "First element through const_iterator: "
-			  << *cit << std::endl;
-
-	/*
-	 * This should NOT compile:
-	 *
-	 * *cit = 999;
-	 *
-	 * Uncomment it to verify that const_iterator
-	 * prevents modification.
-	 */
-
-
-	std::cout << "\n========== COPY CONSTRUCTOR ==========" << std::endl;
-
-	MutantStack<int> copy(mstack);
-
-	std::cout << "Copied stack: ";
-
+	std::cout << "Copy:     ";
 	for (MutantStack<int>::iterator i = copy.begin();
 		 i != copy.end();
 		 ++i)
@@ -200,13 +173,29 @@ int main()
 	std::cout << std::endl;
 
 
-	std::cout << "\n========== POP ==========" << std::endl;
+	std::cout << "\n========== COPY ASSIGNMENT ==========" << std::endl;
 
-	mstack.pop();
+	MutantStack<int> assigned;
 
-	std::cout << "Top after pop: " << mstack.top() << std::endl;
-	std::cout << "Size after pop: " << mstack.size() << std::endl;
+	assigned = mstack;
 
+	std::cout << "Assigned: ";
+	for (MutantStack<int>::iterator i = assigned.begin();
+		 i != assigned.end();
+		 ++i)
+	{
+		std::cout << *i << " ";
+	}
+
+	std::cout << std::endl;
+
+
+	std::cout << "\n========== STD::STACK COMPATIBILITY ==========" << std::endl;
+
+	std::stack<int> standardStack(mstack);
+
+	std::cout << "std::stack size: " << standardStack.size() << std::endl;
+	std::cout << "std::stack top: " << standardStack.top() << std::endl;
 
 	return 0;
 }

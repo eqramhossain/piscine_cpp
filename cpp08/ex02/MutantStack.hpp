@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 17:34:21 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/08 12:06:56 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 12:12:55 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,6 @@ class MutantStack : public std::stack<T>
 		typedef typename std::stack<T>::container_type::iterator iterator;
 		typedef typename std::stack<T>::container_type::reverse_iterator reverse_iterator;
 
-		typedef typename std::stack<T>::container_type::const_iterator const_iterator;
-		typedef typename std::stack<T>::container_type::const_reverse_iterator const_reverse_iterator;
-
 		iterator begin()
 		{
 			return (this->c.begin());
@@ -60,26 +57,6 @@ class MutantStack : public std::stack<T>
 		}
 
 		reverse_iterator rend()
-		{
-			return (this->c.rend());
-		}
-
-		const_iterator cbegin()
-		{
-			return  (this->c.begin());
-		}
-
-		const_iterator cend()
-		{
-			return (this->c.end());
-		}
-
-		const_reverse_iterator crbegin()
-		{
-			return (this->c.rbegin());
-		}
-
-		const_reverse_iterator crend()
 		{
 			return (this->c.rend());
 		}
