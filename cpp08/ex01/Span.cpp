@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:14:09 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/08 11:18:24 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 11:37:30 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,13 +59,13 @@ void	Span::addNumber(std::deque<unsigned int>::iterator it_front, std::deque<uns
 	unsigned int remain = this->_N - this->_integers.size();
 	if (std::distance(it_front,it_end) > remain)
 	{
-		throw tooManyValues();
+		throw arrayIsFull();
 	}
 	else 
 		this->_integers.insert(this->_integers.end(), it_front, it_end);
 }
 
-unsigned int	Span::shortestSpan(void) const
+unsigned int	Span::shortestSpan(void)
 {
 	if (_N <= 1)
 		throw Span::arraySize();
@@ -84,7 +84,7 @@ unsigned int	Span::shortestSpan(void) const
 	throw Span::noSpanFound();
 }
 
-unsigned int	Span::longestSpan(void) const
+unsigned int	Span::longestSpan(void)
 {
 	if (_N <= 1)
 		throw Span::arraySize();
@@ -95,14 +95,9 @@ unsigned int	Span::longestSpan(void) const
 	return (this->_integers.back() - this->_integers.front());
 }
 
-const char* Span::tooManyValues::what() const throw()
-{
-	return ("array size does not allow to accept that many values");
-}
-
 const char* Span::arrayIsFull::what() const throw()
 {
-	return ("array is already full");
+	return ("array is already full, cannot accept more values");
 }
 
 const char* Span::arraySize::what() const throw()
@@ -117,5 +112,5 @@ const char* Span::noSpanFound::what() const throw()
 
 unsigned int	Span::get_N(void) const
 {
-	return (this->_N)
+	return (this->_N);
 }
