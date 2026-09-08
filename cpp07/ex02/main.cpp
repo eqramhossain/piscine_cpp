@@ -6,12 +6,12 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/30 11:50:34 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/01 19:19:20 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/05 13:20:58 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-#include "Array.tpp.hpp"
+#include "Array.hpp"
 
 // int main(void)
 // {
