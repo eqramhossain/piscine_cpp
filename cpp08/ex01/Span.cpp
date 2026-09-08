@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:14:09 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/11 16:24:53 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 11:18:24 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	Span::addNumber(std::deque<unsigned int>::iterator it_front, std::deque<uns
 		this->_integers.insert(this->_integers.end(), it_front, it_end);
 }
 
-void	Span::shortestSpan(void)
+unsigned int	Span::shortestSpan(void) const
 {
 	if (_N <= 1)
 		throw Span::arraySize();
@@ -78,22 +78,21 @@ void	Span::shortestSpan(void)
 	{
 		if (*it > smallest)
 		{
-			std::cout << *it - smallest << std::endl;
-			return ;
+			return (*it - smallest) ;
 		}
 	}
 	throw Span::noSpanFound();
 }
 
-void	Span::longestSpan(void)
+unsigned int	Span::longestSpan(void) const
 {
 	if (_N <= 1)
 		throw Span::arraySize();
 
 	if ((this->_integers.back() - this->_integers.front()) == 0)
 		throw Span::noSpanFound();
-	else 
-		std::cout << (this->_integers.back() - this->_integers.front()) << std::endl;
+	
+	return (this->_integers.back() - this->_integers.front());
 }
 
 const char* Span::tooManyValues::what() const throw()
@@ -116,7 +115,7 @@ const char* Span::noSpanFound::what() const throw()
 	return ("no span can be found");
 }
 
-void	Span::get_N(void)
+unsigned int	Span::get_N(void) const
 {
-	std::cout << "_N = " << _N << std::endl;
+	return (this->_N)
 }

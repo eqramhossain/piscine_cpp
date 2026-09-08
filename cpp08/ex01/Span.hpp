@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 12:13:42 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/11 16:12:52 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 11:17:10 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ class	Span
 		void	addNumber(std::deque<unsigned int>::iterator it_front, std::deque<unsigned int>::iterator it_end);
 
 		// Shortest Span: It finds the two numbers that are closest to each other in value and calculates the difference between them.		
-		void	shortestSpan();
+		unsigned int	shortestSpan() const;
 
 		// Longest Span: It finds the two numbers that are farthest apart in value (usually the absolute maximum minus the absolute minimum) 
-		void	longestSpan();
+		unsigned int 	longestSpan() const;
 
 		class	arrayIsFull : public std::exception
 		{
@@ -64,7 +64,7 @@ class	Span
 				virtual	const char* what() const throw();
 		};
 
-		void	get_N(void);
+		unsigned int		get_N(void) const;
 };
 
 #endif
