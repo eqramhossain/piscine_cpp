@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 20:14:50 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/11 11:50:37 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/09/08 11:00:24 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int		main(void)
 {
 	std::deque<int> d;
 
+	std::cout << "Empty Container Check" << std::endl;
 	try 
 	{
 		easyfind(d, 5);
@@ -33,7 +34,8 @@ int		main(void)
 
 	try 
 	{
-		easyfind(d, '*');
+		std::cout << "find value in Container" << std::endl;
+		easyfind(d, 42);
 	}
 	catch (std::exception &e)
 	{
@@ -45,6 +47,7 @@ int		main(void)
 
 	try 
 	{
+		std::cout << "find value in Container" << std::endl;
 		easyfind(d, 3);
 	}
 	catch (std::exception &e)
