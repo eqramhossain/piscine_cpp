@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 12:58:12 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:17:23 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ Bureaucrat::~Bureaucrat(void)
 
 void Bureaucrat::incrementGrade(void)
 {	
-	if (_grade >= 1 && _grade <= 150)	
+	if (_grade > 1 && _grade <= 150)	
 		this->_grade--;
 	else
 		throw Bureaucrat::GradeTooHighException();
@@ -54,7 +54,7 @@ void Bureaucrat::incrementGrade(void)
 
 void Bureaucrat::decrementGrade(void)
 {
-	if (_grade >= 1 && _grade <= 150)	
+	if (_grade >= 1 && _grade < 150)	
 		this->_grade++;
 	else
 		throw Bureaucrat::GradeTooLowException();
@@ -82,6 +82,6 @@ const char* Bureaucrat::GradeTooLowException::what() const throw()
 
 std::ostream &operator<<(std::ostream &out,const Bureaucrat &rhs)
 {
-	std::cout << rhs.getName() << ","  << " Bureaucrat Grade " << rhs.getGrade() << std::endl;
+	std::cout << rhs.getName() << ","  << " bureaucrat grade " << rhs.getGrade() << std::endl;
 	return (out);
 }

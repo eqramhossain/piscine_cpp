@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/04 16:47:22 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 11:12:36 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:17:05 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,35 +34,38 @@ int main(void)
 	{
 		std::cout << "Exception msg : " << ex.what() << std::endl;
 	}
+
 	std::cout << "=========Increment grade========" << std::endl;
 	try 
-	{
-		Bureaucrat jhon("jhon", 5);
-		for (int i = 0; i < 4; i++)
-			jhon.incrementGrade();
-		std::cout << jhon;
-		for (int i = 0; i < 9; i++)
-			jhon.decrementGrade();
-		std::cout << jhon;
+	{	
+		Bureaucrat	meow("meow", 150);
+
+		for (int i = 0; i < 149; i++)
+		{
+			meow.incrementGrade();
+		}
+		std::cout << meow;
 	}
 	catch (std::exception &ex)
 	{
 		std::cout << "Exception msg : " << ex.what() << std::endl;
 	}
-	{
-	Bureaucrat jhon("jhon", 5);
+
+	std::cout << "=========Decrement grade========" << std::endl;
 	try 
 	{
-		for (int i = 0; i < 100; i++)
-			jhon.incrementGrade();
+		Bureaucrat	meow_meow("meow", 1);
+
+		for (int i = 0; i < 149; i++)
+		{
+			meow_meow.decrementGrade();
+		}
+		std::cout << meow_meow;
 	}
 	catch (std::exception &ex)
 	{
 		std::cout << "Exception msg : " << ex.what() << std::endl;
+	}
 
-		std::cout << jhon.getName() << std::endl;
-		std::cout << jhon.getGrade() << std::endl;
-	}
-	}
 	return (0);
 }
