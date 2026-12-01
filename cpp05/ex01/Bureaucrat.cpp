@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 12:58:47 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:40:06 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ Bureaucrat::~Bureaucrat(void)
 
 void Bureaucrat::incrementGrade(void)
 {	
-	if (_grade >= 1 && _grade <= 150)	
+	if (_grade > 1 && _grade <= 150)	
 		this->_grade--;
 	else
 		throw Bureaucrat::GradeTooHighException();
@@ -55,7 +55,7 @@ void Bureaucrat::incrementGrade(void)
 
 void Bureaucrat::decrementGrade(void)
 {
-	if (_grade >= 1 && _grade <= 150)	
+	if (_grade >= 1 && _grade < 150)	
 		this->_grade++;
 	else
 		throw Bureaucrat::GradeTooLowException();
