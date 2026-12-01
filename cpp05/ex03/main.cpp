@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:48:06 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:35:44 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,11 @@
 
 int main(void)
 {
-	std::cout << "\n========== CPP05 EX03 ==========\n";
-
 	Intern intern;
 	Bureaucrat boss("Boss", 1);
 
 	// --------------------------------------------------
-	// TEST 1: ShrubberyCreationForm
+	// ShrubberyCreationForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 1: SHRUBBERY ==========\n";
 
@@ -52,7 +50,7 @@ int main(void)
 	}
 
 	// --------------------------------------------------
-	// TEST 2: RobotomyRequestForm
+	// RobotomyRequestForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 2: ROBOTOMY ==========\n";
 
@@ -78,7 +76,7 @@ int main(void)
 	}
 
 	// --------------------------------------------------
-	// TEST 3: PresidentialPardonForm
+	// PresidentialPardonForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 3: PRESIDENTIAL PARDON ==========\n";
 
@@ -102,7 +100,7 @@ int main(void)
 	}
 
 	// --------------------------------------------------
-	// TEST 4: Invalid form name
+	// Invalid form name
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 4: INVALID FORM ==========\n";
 
@@ -119,7 +117,7 @@ int main(void)
 	}
 
 	// --------------------------------------------------
-	// TEST 5: Different targets
+	// Different targets
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 5: DIFFERENT TARGETS ==========\n";
 
@@ -155,8 +153,6 @@ int main(void)
 	{
 		std::cout << "Exception: " << e.what() << std::endl;
 	}
-
-	std::cout << "\n========== END TEST ==========\n";
 
 	return (0);
 }

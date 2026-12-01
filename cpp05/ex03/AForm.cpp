@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:16:46 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:30:16 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ AForm::AForm(void) : _name("Default"), _is_signed(false), _grade_sign(1), _grade
 AForm::AForm(std::string name, int sign, int execute) : _name(name), _is_signed(false), _grade_sign(sign), _grade_execute(execute)
 {
 	if (sign < 1 || execute < 1)
-		throw	GradeTooHighException();
+		throw	AForm::GradeTooHighException();
 	if (sign > 150 || execute > 150)
-		throw	GradeTooLowException();
+		throw	AForm::GradeTooLowException();
 }
 
 AForm::AForm(const AForm &rhs) : _name(rhs._name), _is_signed(rhs._is_signed), _grade_sign(rhs._grade_sign), _grade_execute(rhs._grade_execute)
