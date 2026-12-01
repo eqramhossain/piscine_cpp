@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/01 12:29:09 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:18:57 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ int main()
 
 		std::cout << "\nExecuting robotomy several times...\n";
 
-		for (int i = 0; i < 5; i++)
+		for (int i = 0; i < 20; i++)
 			alice.executeForm(robotomy);
 	}
 	catch (std::exception &e)

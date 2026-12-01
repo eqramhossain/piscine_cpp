@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:26 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:33:04 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:22:35 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,15 +50,12 @@ void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 	try 
 	{
 		this->canExecute(executor);
-		if ((std::rand() / 2) == 0)
-		{
-			std::cout << executor.getName() << " RobotomyRequestForm failded " << this->_target << std::endl;
-		}
-		else 
-		{
-			std::cout << "Making some driling noise " << this->_target << " has been robotomized successfully 50\% of the time" << std::endl;
-		}
-	} 
+		std::cout << "*** drilling noise *** ";
+		if (std::rand() % 2 == 0)
+			std::cout << this->_target << " has been robotomized successfully." << std::endl;
+		else
+			std::cout << "Robotomy failed for " << this->_target << "." << std::endl;
+	}
 	catch (const std::exception &e) 
 	{
 		std::cout << e.what() << std::endl;
