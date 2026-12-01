@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/09 19:36:34 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:34:14 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:01:49 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void PresidentialPardonForm::execute(Bureaucrat const &executor) const
 	try 
 	{
 		this->canExecute(executor);
-		std::cout << "Informs that " << this->_target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
+		std::cout << this->_target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
 	}
 	catch (const std::exception &e)
 	{

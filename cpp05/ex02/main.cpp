@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:25:29 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:29:09 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,33 +17,10 @@
 #include "ShrubberyCreationForm.h"
 #include <iostream>
 
-// int main(void)
-// {
-// 	Bureaucrat bureaucrat("ekram", 10);
-// 	std::cout << bureaucrat << std::endl;
-//
-// 	ShrubberyCreationForm shrubbery("france");
-// 	std::cout << shrubbery << std::endl;
-//
-// 	bureaucrat.signForm(shrubbery);	
-// 	bureaucrat.executeForm(shrubbery);
-//
-// 	RobotmyRequestForm robot("robot");
-// 	bureaucrat.signForm(robot);	
-// 	bureaucrat.executeForm(robot);
-//
-// 	PresidentialPardonForm president("president");
-// 	bureaucrat.signForm(president);	
-// 	bureaucrat.executeForm(president);
-//
-//
-// 	return (0);
-// }
-
 int main()
 {
 	// --------------------------------------------------
-	// TEST 1: ShrubberyCreationForm
+	// ShrubberyCreationForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 1: SHRUBBERY ==========\n";
 
@@ -69,7 +46,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 2: RobotomyRequestForm
+	// RobotomyRequestForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 2: ROBOTOMY ==========\n";
 
@@ -97,7 +74,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 3: PresidentialPardonForm
+	// PresidentialPardonForm
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 3: PRESIDENTIAL PARDON ==========\n";
 
@@ -123,7 +100,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 4: Bureaucrat grade too low to sign
+	// Bureaucrat grade too low to sign
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 4: SIGN GRADE TOO LOW ==========\n";
 
@@ -143,7 +120,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 5: Grade good enough to sign but not execute
+	// Grade good enough to sign but not execute
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 5: SIGN OK / EXECUTE FAIL ==========\n";
 
@@ -169,7 +146,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 6: Execute unsigned form
+	// Execute unsigned form
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 6: EXECUTE UNSIGNED ==========\n";
 
@@ -190,7 +167,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 7: Sign with one Bureaucrat, execute with another
+	// Sign with one Bureaucrat, execute with another
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 7: SIGNER != EXECUTOR ==========\n";
 
@@ -216,7 +193,7 @@ int main()
 	}
 
 	// --------------------------------------------------
-	// TEST 8: Form copy
+	// Form copy
 	// --------------------------------------------------
 	std::cout << "\n========== TEST 8: FORM COPY ==========\n";
 
@@ -242,8 +219,5 @@ int main()
 	{
 		std::cout << "Exception: " << e.what() << std::endl;
 	}
-
-	std::cout << "\n========== END TEST ==========\n";
-
 	return (0);
 }
