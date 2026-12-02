@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/02 10:56:17 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:38:21 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int main()
 	try
 	{
 		Bureaucrat president("President", 1);
-		PresidentialPardonForm pardon("Arthur Dent");
+		PresidentialPardonForm pardon("Arthur");
 
 		std::cout << president << std::endl;
 		std::cout << pardon << std::endl;

@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 17:02:12 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/02 11:18:56 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:24:16 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,23 @@
 #include "ShrubberyCreationForm.h"
 #include "PresidentialPardonForm.h"
 #include "RobotomyRequestForm.h"
+#include <cstring>
 #include <iostream>
 #include <string>
 
 Intern::Intern()
 {
-	this->_form_name[0] = "shrubbery creation";
-	this->_form_name[1] = "presidential pardon";
-	this->_form_name[2] = "robotomy request";
 }
 
 Intern::Intern(Intern &rhs)
 {
-	(void)rhs;
-	// *this = rhs;
+	*this = rhs;
 }
 
 Intern &Intern::operator=(Intern &rhs)
 {
 	if (this != &rhs)
 	{
-		(void)rhs;
-		// nothing to copy
 	}
 	return (*this);
 }
@@ -45,17 +40,17 @@ Intern::~Intern()
 {
 }
 
-AForm *Intern::callShrubbery(std::string target)
+static AForm* callShrubbery(std::string target)
 {
     return new ShrubberyCreationForm(target);
 }
 
-AForm *Intern::callPresidential(std::string target)
+static AForm* callPresidential(std::string target)
 {
 	return new PresidentialPardonForm(target);
 }
 
-AForm *Intern::callRobot(std::string target)
+static AForm* callRobot(std::string target)
 {
 	return new RobotomyRequestForm(target);
 }
@@ -74,19 +69,32 @@ AForm *Intern::makeForm(std::string name, std::string target)
 {
 	int i = 0;
 
-	AForm	*(Intern::*func[3])(std::string target) =
+	AForm	*(*func[])(std::string target) =
 	{
-		&Intern::callShrubbery,
-		&Intern::callPresidential,
-		&Intern::callRobot,
+		&callShrubbery,
+		&callPresidential,
+		&callRobot,
+		&callShrubbery,
+		&callPresidential,
+		&callRobot,
 	};
 
-	while (i < 3)
+	std::string forms[] = 
 	{
-		if (_form_name[i] == stringLower(name))
+		"shrubberycreation",
+		"presidentialpardon",
+		"robotomyrequest", 
+		"shrubbery creation",
+		"presidential pardon",
+		"robotomy request"
+	};
+
+	while (i < 6)
+	{
+		if (forms[i] == stringLower(name))
 		{
 			std::cout << "Intern creates " << stringLower(name) << " Form " << std::endl;
-			return (this->*func[i])(target);
+			return (func[i])(target);
 		}
 		i++;
 	}

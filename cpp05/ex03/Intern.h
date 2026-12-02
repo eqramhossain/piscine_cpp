@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 17:02:20 by ehossain          #+#    #+#             */
-/*   Updated: 2026/07/14 18:59:16 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:01:07 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,6 @@
 class Intern 
 {
 	private:
-		std::string _form_name[3];
-		AForm *callShrubbery(std::string target);
-		AForm *callPresidential(std::string target);
-		AForm *callRobot(std::string target);
 
 	public:
 		Intern();
@@ -38,6 +34,8 @@ class Intern
 			public:
 				virtual const char* what() const throw();
 		};
+
+		std::string removeWhitespace(const char *str, size_t size);
 };
 
 #endif
