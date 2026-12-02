@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/03 17:03:51 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/01 12:00:57 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:14:54 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ void Form::beSigned(Bureaucrat const &bureaucrat)
 	else 
 	{
 		_is_signed = false;
-		throw GradeTooLowException();
+		throw Form::GradeTooLowException();
 	}
 }
 
