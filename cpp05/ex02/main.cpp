@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/01 14:18:57 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:56:17 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int main()
 	// --------------------------------------------------
 	// ShrubberyCreationForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 1: SHRUBBERY ==========\n";
+	std::cout << "==========SHRUBBERY==========" << std::endl;
 
 	try
 	{
@@ -32,12 +32,10 @@ int main()
 		std::cout << bob << std::endl;
 		std::cout << shrubbery << std::endl;
 
-		std::cout << "\nTrying to sign the form...\n";
 		bob.signForm(shrubbery);
 
 		std::cout << shrubbery << std::endl;
 
-		std::cout << "\nTrying to execute the form...\n";
 		bob.executeForm(shrubbery);
 	}
 	catch (std::exception &e)
@@ -48,7 +46,7 @@ int main()
 	// --------------------------------------------------
 	// RobotomyRequestForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 2: ROBOTOMY ==========\n";
+	std::cout << "==========ROBOTOMY==========" << std::endl;;
 
 	try
 	{
@@ -58,12 +56,9 @@ int main()
 		std::cout << alice << std::endl;
 		std::cout << robotomy << std::endl;
 
-		std::cout << "\nTrying to sign the form...\n";
 		alice.signForm(robotomy);
 
 		std::cout << robotomy << std::endl;
-
-		std::cout << "\nExecuting robotomy several times...\n";
 
 		for (int i = 0; i < 20; i++)
 			alice.executeForm(robotomy);
@@ -76,7 +71,7 @@ int main()
 	// --------------------------------------------------
 	// PresidentialPardonForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 3: PRESIDENTIAL PARDON ==========\n";
+	std::cout << "==========PRESIDENTIAL PARDON==========" << std::endl;
 
 	try
 	{
@@ -86,12 +81,10 @@ int main()
 		std::cout << president << std::endl;
 		std::cout << pardon << std::endl;
 
-		std::cout << "\nTrying to sign the form...\n";
 		president.signForm(pardon);
 
 		std::cout << pardon << std::endl;
 
-		std::cout << "\nTrying to execute the form...\n";
 		president.executeForm(pardon);
 	}
 	catch (std::exception &e)
@@ -102,7 +95,7 @@ int main()
 	// --------------------------------------------------
 	// Bureaucrat grade too low to sign
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 4: SIGN GRADE TOO LOW ==========\n";
+	std::cout << "==========SIGN GRADE TOO LOW==========" << std::endl;
 
 	try
 	{
@@ -122,7 +115,7 @@ int main()
 	// --------------------------------------------------
 	// Grade good enough to sign but not execute
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 5: SIGN OK / EXECUTE FAIL ==========\n";
+	std::cout << "==========SIGN OK / EXECUTE FAIL==========" << std::endl;
 
 	try
 	{
@@ -132,12 +125,10 @@ int main()
 		std::cout << signer << std::endl;
 		std::cout << shrubbery << std::endl;
 
-		std::cout << "\nSigning...\n";
 		signer.signForm(shrubbery);
 
 		std::cout << shrubbery << std::endl;
 
-		std::cout << "\nExecuting...\n";
 		signer.executeForm(shrubbery);
 	}
 	catch (std::exception &e)
@@ -148,7 +139,7 @@ int main()
 	// --------------------------------------------------
 	// Execute unsigned form
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 6: EXECUTE UNSIGNED ==========\n";
+	std::cout << "==========EXECUTE UNSIGNED==========" << std::endl;
 
 	try
 	{
@@ -158,7 +149,6 @@ int main()
 		std::cout << bob << std::endl;
 		std::cout << pardon << std::endl;
 
-		std::cout << "\nTrying to execute WITHOUT signing...\n";
 		bob.executeForm(pardon);
 	}
 	catch (std::exception &e)
@@ -166,58 +156,5 @@ int main()
 		std::cout << "Exception: " << e.what() << std::endl;
 	}
 
-	// --------------------------------------------------
-	// Sign with one Bureaucrat, execute with another
-	// --------------------------------------------------
-	std::cout << "\n========== TEST 7: SIGNER != EXECUTOR ==========\n";
-
-	try
-	{
-		Bureaucrat signer("Signer", 1);
-		Bureaucrat executor("Executor", 1);
-		RobotomyRequestForm robotomy("Marvin");
-
-		std::cout << signer << std::endl;
-		std::cout << executor << std::endl;
-		std::cout << robotomy << std::endl;
-
-		std::cout << "\nSigner signs the form...\n";
-		signer.signForm(robotomy);
-
-		std::cout << "\nExecutor executes the form...\n";
-		executor.executeForm(robotomy);
-	}
-	catch (std::exception &e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
-
-	// --------------------------------------------------
-	// Form copy
-	// --------------------------------------------------
-	std::cout << "\n========== TEST 8: FORM COPY ==========\n";
-
-	try
-	{
-		Bureaucrat boss("Boss", 1);
-		RobotomyRequestForm original("Original");
-
-		boss.signForm(original);
-
-		std::cout << "\nOriginal:\n";
-		std::cout << original << std::endl;
-
-		RobotomyRequestForm copy(original);
-
-		std::cout << "\nCopy:\n";
-		std::cout << copy << std::endl;
-
-		std::cout << "\nExecuting copy...\n";
-		boss.executeForm(copy);
-	}
-	catch (std::exception &e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
 	return (0);
 }

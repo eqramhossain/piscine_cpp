@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/01 15:06:18 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/01 12:21:45 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 10:51:56 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ void Bureaucrat::executeForm(AForm const & form) const
 	try 
 	{
 		form.execute(*this);
-		std::cout << this->_name << " executed " << form.get_name() << std::endl;
+		std::cout << this->_name << " executed Form " << form.get_name() << std::endl;
 	}
 	catch (const std::exception &e)
 	{

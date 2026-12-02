@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/12 21:02:46 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/01 14:35:44 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:15:31 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int main(void)
 	// --------------------------------------------------
 	// ShrubberyCreationForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 1: SHRUBBERY ==========\n";
+	std::cout << "==========SHRUBBERY ==========" << std::endl;
 
 	try
 	{
@@ -52,7 +52,7 @@ int main(void)
 	// --------------------------------------------------
 	// RobotomyRequestForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 2: ROBOTOMY ==========\n";
+	std::cout << "==========ROBOTOMY=========" << std::endl;
 
 	try
 	{
@@ -64,7 +64,7 @@ int main(void)
 
 			boss.signForm(*form);
 
-			for (int i = 0; i < 3; i++)
+			for (int i = 0; i < 20; i++)
 				boss.executeForm(*form);
 
 			delete form;
@@ -78,11 +78,11 @@ int main(void)
 	// --------------------------------------------------
 	// PresidentialPardonForm
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 3: PRESIDENTIAL PARDON ==========\n";
+	std::cout << "==========PRESIDENTIAL PARDON==========" << std::endl;
 
 	try
 	{
-		AForm *form = intern.makeForm("presidential pardon", "Arthur Dent");
+		AForm *form = intern.makeForm("presidential pardon", "Arthur");
 
 		if (form)
 		{
@@ -102,7 +102,7 @@ int main(void)
 	// --------------------------------------------------
 	// Invalid form name
 	// --------------------------------------------------
-	std::cout << "\n========== TEST 4: INVALID FORM ==========\n";
+	std::cout << "==========INVALID FORM==========" << std::endl;
 
 	try
 	{
@@ -110,44 +110,6 @@ int main(void)
 
 		if (form)
 			delete form;
-	}
-	catch (std::exception &e)
-	{
-		std::cout << "Exception: " << e.what() << std::endl;
-	}
-
-	// --------------------------------------------------
-	// Different targets
-	// --------------------------------------------------
-	std::cout << "\n========== TEST 5: DIFFERENT TARGETS ==========\n";
-
-	try
-	{
-		AForm *shrubbery = intern.makeForm("shrubbery creation", "garden");
-		AForm *robotomy = intern.makeForm("robotomy request", "Marvin");
-		AForm *pardon = intern.makeForm("presidential pardon", "Ford Prefect");
-
-		if (shrubbery)
-		{
-			boss.signForm(*shrubbery);
-			boss.executeForm(*shrubbery);
-		}
-
-		if (robotomy)
-		{
-			boss.signForm(*robotomy);
-			boss.executeForm(*robotomy);
-		}
-
-		if (pardon)
-		{
-			boss.signForm(*pardon);
-			boss.executeForm(*pardon);
-		}
-
-		delete shrubbery;
-		delete robotomy;
-		delete pardon;
 	}
 	catch (std::exception &e)
 	{

@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/14 17:02:12 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/01 16:56:36 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:18:56 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ AForm *Intern::makeForm(std::string name, std::string target)
 	{
 		if (_form_name[i] == stringLower(name))
 		{
+			std::cout << "Intern creates " << stringLower(name) << " Form " << std::endl;
 			return (this->*func[i])(target);
 		}
 		i++;
