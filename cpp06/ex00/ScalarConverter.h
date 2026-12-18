@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 17:48:30 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:10:30 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:24:02 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #define SCALARCONVERTER_H
 
 #include <iostream>
+#include <string.h>
 
 class ScalarConverter 
 {

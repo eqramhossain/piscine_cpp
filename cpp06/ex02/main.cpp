@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/27 20:23:00 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/05 13:12:53 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:52:29 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@
 
 Base	*generate(void)
 {
-	// int random = std::rand() % 3;
-	int random = std::rand() % 4;
+	int random = std::rand() % 3;
 	Base *ptr;
 
 	if (random == 0)
@@ -39,12 +38,6 @@ Base	*generate(void)
 		ptr = new C;
 		std::cout << "Generated: C" << std::endl;
 	}
-	else if (random == 3)
-	{
-		ptr = new Base;
-		std::cout << "Generated Base" << std::endl;
-	}
-
 	return (ptr);
 }
 

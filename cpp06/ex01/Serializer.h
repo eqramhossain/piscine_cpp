@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Serialization.h                                    :+:      :+:    :+:   */
+/*   Serializer.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 20:16:25 by ehossain          #+#    #+#             */
-/*   Updated: 2026/08/06 20:16:33 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:40:38 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef SERIALIZATION_H
-#define SERIALIZATION_H
+#ifndef SERIALIZER_H
+#define SERIALIZER_H
 
 #include <stdint.h>
 #include <string>
@@ -22,13 +22,13 @@ struct  Data
     std::string     name;
 };
 
-class   Serialization
+class   Serializer
 {
     private:
-        Serialization(void);
-        ~Serialization(void);
-        Serialization(const Serialization &rhs);
-        Serialization &operator=(const Serialization &rhs);
+        Serializer(void);
+        ~Serializer(void);
+        Serializer(const Serializer &rhs);
+        Serializer &operator=(const Serializer &rhs);
 
     public:
         static uintptr_t serialize(Data *ptr);

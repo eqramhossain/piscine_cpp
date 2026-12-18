@@ -5,23 +5,19 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/16 17:49:02 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/05 11:35:08 by ehossain         ###   ########.fr       */
+/*   Created: 2026/12/18 19:19:24 by ehossain          #+#    #+#             */
+/*   Updated: 2026/12/18 20:06:01 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.h"
+#include <iostream>
 #include <cctype>
-# include <iostream>
-# include <limits>
-# include <iomanip>
-# include <cstdlib>
-
-bool _char = false;
-bool _int = false;
-bool _float = false;
-bool _double = false;
-
+#include <limits>
+#include <iomanip>
+#include <cstdlib>
+#include <cmath>
+#include <cerrno>
 
 ScalarConverter::ScalarConverter(void)
 {
@@ -45,137 +41,173 @@ ScalarConverter &ScalarConverter::operator=(const ScalarConverter &rhs)
 	return (*this);
 }
 
-bool	isChar(std::string str)
+static bool	isChar(std::string str)
 {
-	if (str.length() == 1 && std::isprint(str[0]) && !std::isdigit(str[0]))
+	if (str.length() == 1
+		&& std::isprint(static_cast<unsigned char>(str[0]))
+		&& !std::isdigit(static_cast<unsigned char>(str[0])))
 		return (true);
 	return (false);
 }
 
-bool	checkInput(std::string str)
+static bool	checkInput(std::string str)
 {
 	bool	hasDigit = false;
-	int i = 0;
+	bool	hasDot = false;
+	std::string::size_type i = 0;
 
+	if (str.empty())
+		return (false);
 	if (str[i] == '-' || str[i] == '+')
 		i++;
-	if (!str[i])
+	while (i < str.size() && str[i] >= '0' && str[i] <= '9')
+	{
+		hasDigit = true;
+		i++;
+	}
+	if (i < str.size() && str[i] == '.')
+	{
+		hasDot = true;
+		i++;
+	}
+	while (i < str.size() && str[i] >= '0' && str[i] <= '9')
+	{
+		hasDigit = true;
+		i++;
+	}
+	if (!hasDigit)
 		return (false);
-	while (str[i] >= '0' && str[i] <= '9')
-	{
-		hasDigit = true;
-		i++;
-	}
-	if (str[i] == '.')
-		i++;
-	while (str[i] >= '0' && str[i] <= '9')
-	{
-		hasDigit = true;
-		i++;
-	}
-	if (!str[i] || (str[i] == 'f' && i == static_cast<int>(str.length() - 1)))
-	{ 
-		if (!hasDigit)
-			return (false);
+	if (i == str.size())
 		return (true);
-	}
+	if (hasDot && str[i] == 'f' && i == str.size() - 1)
+		return (true);
 	return (false);
 }
 
-char	convertChar(std::string input)
+static bool getValue(std::string input, double &var)
 {
-	_char = true;
-	if (input.size() == 1 && isChar(input) == true)
-		return (static_cast<char>(input[0]));
-	if (input.size() >= 1 && checkInput(input))
-	{
-		double var = std::atof(input.c_str());
-		if (var > std::numeric_limits<char>::max() || var < 0)
-			return (_char = false, -1);
-		unsigned char c = static_cast<unsigned char>(var);
-		if (std::isprint(c) != 0)
-			return(c);
-	}
-	return (0);
+    if (isChar(input))
+    {
+        var = static_cast<double>(input[0]);
+        return (true);
+    }
+    if (!checkInput(input))
+        return (false);
+
+    if (input.find('.') == std::string::npos)
+    {
+        errno = 0;
+        long value = std::strtol(input.c_str(), NULL, 10);
+
+        if (errno != ERANGE && value <= std::numeric_limits<int>::max() && value >= std::numeric_limits<int>::min())
+        {
+            var = static_cast<double>(static_cast<int>(value));
+            return (true);
+        }
+    }
+
+    var = std::strtod(input.c_str(), NULL);
+
+    if (var > std::numeric_limits<double>::max()
+        || var < -std::numeric_limits<double>::max())
+        return (false);
+
+    if (input[input.size() - 1] == 'f')
+    {
+        if (var > std::numeric_limits<float>::max()
+            || var < -std::numeric_limits<float>::max())
+            return (false);
+
+        var = static_cast<float>(var);
+    }
+    return (true);
 }
 
-int		convertInt(std::string input)
+static void	convertChar(double var)
 {
-	_int = true;
-	if (isChar(input))
-		return (static_cast<int>(input[0]));
-	if (input.size() >= 1 && checkInput(input))
+	double integerPart;
+
+	std::modf(var, &integerPart); // Floating point value to break into parts.
+	std::cout << "char: ";
+	if (integerPart > std::numeric_limits<char>::max()
+		|| integerPart < 0)
+		std::cout << "impossible" << std::endl;
+	else
 	{
-		double var = std::atof(input.c_str());
-		if (var > std::numeric_limits<int>::max() || var < std::numeric_limits<int>::min())
-			return (_int = false, 0);
-		else 
-			return (static_cast<int>(var));
-	}	
-	return (_int = false, 0);
+		char c = static_cast<char>(var);
+		if (std::isprint(static_cast<unsigned char>(c)))
+			std::cout << "'" << c << "'" << std::endl;
+		else
+			std::cout << "Non displayable" << std::endl;
+	}
 }
 
-float	convertFloat(std::string input)
+static void	convertInt(double var)
 {
-	_float = true;
-	if (isChar(input))
-		return (static_cast<float>(input[0]));
-	if (input.size() >= 1 && checkInput(input))
-	{
-		double var = std::atof(input.c_str());
-		if (var > std::numeric_limits<float>::max() || var < -std::numeric_limits<float>::max())
-			return (_float = false, 0);
-		else 
-			return (static_cast<float>(var));
-	}
-	return (_float = false, 0);
+	double integerPart;
+
+	std::modf(var, &integerPart);
+	std::cout << "int: ";
+	if (integerPart > std::numeric_limits<int>::max()
+		|| integerPart < std::numeric_limits<int>::min())
+		std::cout << "impossible" << std::endl;
+	else
+		std::cout << static_cast<int>(var) << std::endl;
 }
 
-double	convertDouble(std::string input)
+static void	printNumber(double var, int precision)
 {
-	_double = true;
-	if (isChar(input))
-		return (static_cast<double>(input[0]));
-	if (input.size() >= 1 && checkInput(input))
+	if (std::floor(var) == var) // what am i comparing
+		std::cout << std::fixed << std::setprecision(1);
+	else
 	{
-		double var = std::atof(input.c_str());
-		if (var > std::numeric_limits<double>::max() || var < -std::numeric_limits<double>::max())
-			return (_double = false, 0);
-		else 
-			return (static_cast<double>(var));
+		std::cout.unsetf(std::ios::floatfield); // what am i unseting
+		std::cout << std::setprecision(precision);
 	}
-	return (_double = false, 0);
+	std::cout << var;
+}
+
+static void	convertFloat(double var)
+{
+	std::cout << "float: ";
+	if (var > std::numeric_limits<float>::max()
+		|| var < -std::numeric_limits<float>::max())
+	{
+		std::cout << "impossible" << std::endl;
+		return ;
+	}
+	float f = static_cast<float>(var);
+	printNumber(static_cast<double>(f), 6);
+	std::cout << "f" << std::endl;
+}
+
+static void	convertDouble(double var)
+{
+	std::cout << "double: ";
+	printNumber(var, 15);
+	std::cout << std::endl;
+}
+
+static void	printSpecial(std::string input)
+{
+	std::cout << "char: impossible" << std::endl;
+	std::cout << "int: impossible" << std::endl;
+	std::cout << "float: " << input << "f" << std::endl;
+	std::cout << "double: " << input << std::endl;
 }
 
 void	ScalarConverter::convert(std::string input)
 {
-	if((input.compare("+inff") == 0) || (input.compare("+inf") == 0))
-	{
-		std::cout << input << std::endl;
-		std::cout << "char: " << "impossible" << std::endl;
-		std::cout << "int: " << "impossible" << std::endl;
-		std::cout << "float: " << "+inff" << std::endl;
-		std::cout << "double: " << "+inf" << std::endl;
-		return ;
-	}
-	if ((input.compare("-inff") == 0) || (input.compare("-inf") == 0))
-	{
-		std::cout << input << std::endl;
-		std::cout << "char: " << "impossible" << std::endl;
-		std::cout << "int: " << "impossible" << std::endl;
-		std::cout << "float: " << "-inff" << std::endl;
-		std::cout << "double: " << "-inf" << std::endl;
-		return ;
-	}
-	if ((input.compare("nanf") == 0) || (input.compare("nan") == 0))
-	{
-		std::cout << "char: " << "impossible" << std::endl;
-		std::cout << "int: " << "impossible" << std::endl;
-		std::cout << "float: " << "nanf" << std::endl;
-		std::cout << "double: " << "nan" << std::endl;
-		return ;
-	}
-	else if ((!checkInput(input) && !isChar(input)))
+	double var;
+
+	if (input == "+inff" || input == "+inf")
+		return (printSpecial("+inf"));
+	if (input == "-inff" || input == "-inf")
+		return (printSpecial("-inf"));
+	if (input == "nanf" || input == "nan")
+		return (printSpecial("nan"));
+
+	if (!getValue(input, var))
 	{
 		std::cout << "char: impossible" << std::endl;
 		std::cout << "int: impossible" << std::endl;
@@ -183,31 +215,8 @@ void	ScalarConverter::convert(std::string input)
 		std::cout << "double: impossible" << std::endl;
 		return ;
 	}
-
-	char c = convertChar(input);
-	int i = convertInt(input);
-	float f = convertFloat(input);
-	double d = convertDouble(input);
-
-	if (c == 0)
-		std::cout << "char:\t\tNon displayable" << std::endl;
-	else if (c == -1 && _char == false)
-		std::cout << "char:\t\timpossible" << std::endl;
-	else
-		std::cout << "char:\t\t" << c << std::endl;
-	
-	if (_int == false)
-		std::cout << "int:\t\timpossible" << std::endl;
-	else
-		std::cout << "int:\t\t" << i << std::endl;
-	
-	if (_float == false)
-		std::cout << "float:\t\timpossible" << std::endl;
-	else
-		std::cout << "float:\t\t" << std::fixed << std::setprecision(1) << f <<  "f" << std::endl;
-
-	if (_double == false)
-		std::cout << "double:\t\timpossible" << std::endl;
-	else
-		std::cout << "double:\t\t" << std::fixed << std::setprecision(1) << d << std::endl;
+	convertChar(var);
+	convertInt(var);
+	convertFloat(var);
+	convertDouble(var);
 }

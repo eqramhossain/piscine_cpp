@@ -6,7 +6,7 @@
 #    By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/07/28 16:32:20 by ehossain          #+#    #+#              #
-#    Updated: 2026/07/28 16:47:45 by ehossain         ###   ########.fr        #
+#    Updated: 2026/12/18 20:42:20 by ehossain         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,7 +14,7 @@ NAME= a.out
 CXX= c++
 CXXFLAGS= -Wall -Wextra -Werror -std=c++98 -g3
 
-SRC = Serialization.cpp\
+SRC = Serializer.cpp\
 	  main.cpp
 
 OBJ = ${SRC:.cpp=.o}
