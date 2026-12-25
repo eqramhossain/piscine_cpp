@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/29 12:49:31 by ehossain          #+#    #+#             */
-/*   Updated: 2026/09/05 13:18:01 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:42:03 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,18 @@ void	ft_bar(int const value)
 	std::cout << value << std::endl;
 }
 
+template <typename T>
+void ft_print_const(const T &value)
+{
+    std::cout << value << std::endl;
+}
+
+template <typename T>
+void ft_increment(T &value)
+{
+    value++;
+}
+
 int main(void)
 {
 	std::cout << "===== INT TEST =====" << std::endl;
@@ -78,6 +90,23 @@ int main(void)
 	std::cout << "===== CLASS TEST =====" << std::endl;
 	Test objects[3] = {Test(1), Test(2), Test(3)};
 	::iter(objects, 3, ft_test_class);
+	std::cout << std::endl;
+
+	std::cout << "===== CONST REFERENCE TEST =====" << std::endl;
+	const int array6[3] = {10, 20, 30};
+	::iter(array6, 3, ft_print_const<int>);
+	std::cout << std::endl;
+	
+	std::cout << "===== MODIFICATION TEST =====" << std::endl;
+	int array7[3] = {1, 2, 3};
+	
+	std::cout << "Before increment:" << std::endl;
+	::iter(array7, 3, ft_print_const<int>);
+	
+	::iter(array7, 3, ft_increment<int>);
+	
+	std::cout << "After increment:" << std::endl;
+	::iter(array7, 3, ft_print_const<int>);
 	std::cout << std::endl;
 
 	return (0);
