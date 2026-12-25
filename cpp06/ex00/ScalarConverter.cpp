@@ -6,7 +6,7 @@
 /*   By: ehossain <ehossain@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:19:24 by ehossain          #+#    #+#             */
-/*   Updated: 2026/12/18 20:06:01 by ehossain         ###   ########.fr       */
+/*   Updated: 2026/12/25 15:10:37 by ehossain         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ static bool getValue(std::string input, double &var)
         var = static_cast<double>(input[0]);
         return (true);
     }
-    if (!checkInput(input))
+    if (!checkInput(input)) // check if input is valid
         return (false);
 
     if (input.find('.') == std::string::npos)
@@ -100,6 +100,7 @@ static bool getValue(std::string input, double &var)
         long value = std::strtol(input.c_str(), NULL, 10);
 
         if (errno != ERANGE && value <= std::numeric_limits<int>::max() && value >= std::numeric_limits<int>::min())
+			// check if value does not exeed the maximum integer value
         {
             var = static_cast<double>(static_cast<int>(value));
             return (true);
@@ -108,14 +109,12 @@ static bool getValue(std::string input, double &var)
 
     var = std::strtod(input.c_str(), NULL);
 
-    if (var > std::numeric_limits<double>::max()
-        || var < -std::numeric_limits<double>::max())
+    if (var > std::numeric_limits<double>::max() || var < -std::numeric_limits<double>::max()) // max double check
         return (false);
 
     if (input[input.size() - 1] == 'f')
     {
-        if (var > std::numeric_limits<float>::max()
-            || var < -std::numeric_limits<float>::max())
+        if (var > std::numeric_limits<float>::max() || var < -std::numeric_limits<float>::max()) // max float check
             return (false);
 
         var = static_cast<float>(var);
@@ -129,8 +128,7 @@ static void	convertChar(double var)
 
 	std::modf(var, &integerPart); // Floating point value to break into parts.
 	std::cout << "char: ";
-	if (integerPart > std::numeric_limits<char>::max()
-		|| integerPart < 0)
+	if (integerPart > std::numeric_limits<char>::max() || integerPart < 0)
 		std::cout << "impossible" << std::endl;
 	else
 	{
@@ -148,8 +146,7 @@ static void	convertInt(double var)
 
 	std::modf(var, &integerPart);
 	std::cout << "int: ";
-	if (integerPart > std::numeric_limits<int>::max()
-		|| integerPart < std::numeric_limits<int>::min())
+	if (integerPart > std::numeric_limits<int>::max() || integerPart < std::numeric_limits<int>::min())
 		std::cout << "impossible" << std::endl;
 	else
 		std::cout << static_cast<int>(var) << std::endl;
@@ -157,12 +154,13 @@ static void	convertInt(double var)
 
 static void	printNumber(double var, int precision)
 {
-	if (std::floor(var) == var) // what am i comparing
+	if (std::floor(var) == var) // rounds a number downwards to the nearest integer value
 		std::cout << std::fixed << std::setprecision(1);
 	else
 	{
-		std::cout.unsetf(std::ios::floatfield); // what am i unseting
-		std::cout << std::setprecision(precision);
+		std::cout.unsetf(std::ios::floatfield); // std::cout remembers its previous formatting settings,
+												// to unset std::cout form previous format
+		std::cout << std::setprecision(precision); // how much precision does it required
 	}
 	std::cout << var;
 }
@@ -170,8 +168,7 @@ static void	printNumber(double var, int precision)
 static void	convertFloat(double var)
 {
 	std::cout << "float: ";
-	if (var > std::numeric_limits<float>::max()
-		|| var < -std::numeric_limits<float>::max())
+	if (var > std::numeric_limits<float>::max() || var < -std::numeric_limits<float>::max())
 	{
 		std::cout << "impossible" << std::endl;
 		return ;
